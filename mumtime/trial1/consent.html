@@ -1,0 +1,1276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Study Information and Consent | MUMTIME</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f7f6f2;
+            font-family: Arial, sans-serif;
+            color: #333333;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            padding: 22px 0;
+        }
+
+        .logo {
+            max-height: 65px;
+            max-width: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .mumtime-logo {
+            max-height: 105px;
+            max-width: 300px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 20px auto 60px;
+        }
+
+        .intro-card,
+        .content-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+            margin-bottom: 22px;
+        }
+
+        .intro-card {
+            text-align: center;
+            padding: 45px 40px;
+        }
+
+        .intro-card h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .intro-card p {
+            color: #666666;
+            line-height: 1.8;
+        }
+
+        .eyebrow {
+            color: #777777;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #666666;
+            line-height: 1.7;
+        }
+
+        /* Progress indicator */
+        .progress-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 18px 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #999999;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: #eeeeeb;
+            color: #777777;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .step.active {
+            color: #343a40;
+            font-weight: 600;
+        }
+
+        .step.active .step-number {
+            background: #343a40;
+            color: #ffffff;
+        }
+
+        .step.completed {
+            color: #536b5a;
+        }
+
+        .step.completed .step-number {
+            background: #e2eee5;
+            color: #536b5a;
+        }
+
+        .progress-line {
+            height: 3px;
+            background: #eeeeeb;
+            margin-top: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            width: 0%;
+            background: #657d6b;
+            transition: width 0.3s ease;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid #e9e9e5;
+            border-radius: 10px !important;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background-color: #ffffff;
+            color: #343a40;
+            font-weight: 600;
+            padding: 19px 20px;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #f7f6f2;
+            color: #343a40;
+        }
+
+        .accordion-button:focus {
+            border-color: #a9b5aa;
+        }
+
+        .accordion-body {
+            padding: 22px;
+            color: #555555;
+            line-height: 1.8;
+            font-size: 0.96rem;
+        }
+
+        .accordion-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-top: 18px;
+        }
+
+        .accordion-body h3:first-child {
+            margin-top: 0;
+        }
+
+        .accordion-body ul {
+            padding-left: 22px;
+        }
+
+        .accordion-body li {
+            margin-bottom: 7px;
+        }
+
+        .contact-detail {
+            margin-bottom: 18px;
+        }
+
+        .contact-detail strong {
+            color: #343a40;
+        }
+
+        /* Consent section */
+        .consent-statement {
+            background: #f8f8f5;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .form-check-input {
+            width: 1.15em;
+            height: 1.15em;
+            margin-top: 0.2em;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #536b5a;
+            border-color: #536b5a;
+        }
+
+        .form-check-label {
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border-radius: 9px;
+            padding: 12px 14px;
+            border-color: #ddddda;
+        }
+
+        .form-control:focus {
+            border-color: #879889;
+            box-shadow: 0 0 0 0.2rem rgba(83, 107, 90, 0.12);
+        }
+
+        .primary-button {
+            background-color: #343a40;
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 35px;
+            font-size: 1rem;
+        }
+
+        .primary-button:hover {
+            background-color: #555d65;
+            color: #ffffff;
+        }
+
+        .info-note {
+            background: #f4f6f3;
+            border-left: 4px solid #879889;
+            border-radius: 6px;
+            padding: 16px 18px;
+            color: #555555;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .page-footer {
+            padding: 25px 15px;
+            text-align: center;
+            color: #777777;
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #536b5a;
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 18px 0;
+            }
+
+            .logo {
+                max-height: 45px;
+                max-width: 115px;
+            }
+
+            .mumtime-logo {
+                max-height: 75px;
+                max-width: 200px;
+            }
+
+            .main-container {
+                margin-top: 10px;
+                padding: 0 12px;
+            }
+
+            .intro-card,
+            .content-card {
+                padding: 25px 20px;
+            }
+
+            .intro-card h1 {
+                font-size: 1.65rem;
+            }
+
+            .section-heading {
+                font-size: 1.2rem;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+                font-size: 0.7rem;
+            }
+
+            .step-indicator {
+                gap: 4px;
+            }
+
+            .progress-card {
+                padding: 14px 12px;
+            }
+
+            .accordion-button {
+                padding: 16px;
+                font-size: 0.94rem;
+            }
+
+            .accordion-body {
+                padding: 17px;
+                font-size: 0.92rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <img
+                    src="mumtime-logo.jpg"
+                    alt="MUMTIME project logo"
+                    class="mumtime-logo"
+                >
+
+                <div class="d-flex align-items-center gap-3">
+                    <img
+                        src="EU-logo.png"
+                        alt="European Union logo"
+                        class="logo"
+                    >
+
+                    <img
+                        src="UCY-eng-logo.png"
+                        alt="University of Cyprus logo"
+                        class="logo"
+                    >
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main class="main-container container">
+
+        <!-- Progress indicator -->
+        <div class="progress-card">
+            <div class="step-indicator">
+
+                <div class="step active" id="step1">
+                    <span class="step-number">1</span>
+                    <span>Study information</span>
+                </div>
+
+                <div class="step" id="step2">
+                    <span class="step-number">2</span>
+                    <span>Consent</span>
+                </div>
+
+                <div class="step" id="step3">
+                    <span class="step-number">3</span>
+                    <span>Registration</span>
+                </div>
+
+            </div>
+
+            <div class="progress-line">
+                <div class="progress-line-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+
+        <!-- Introduction -->
+        <section class="intro-card" id="studyInformation">
+
+            <div class="eyebrow">MUMTIME Research Project</div>
+
+            <h1>Before you begin</h1>
+
+            <p>
+                Thank you for considering taking part in MUMTIME.
+                We are interested in understanding how mothers organise
+                their everyday lives and how they experience time.
+            </p>
+
+            <p>
+                Before deciding whether to participate, please take a few
+                minutes to read the information below. You can expand each
+                section to find out more.
+            </p>
+
+            <div class="info-note text-start mt-4">
+                <strong>What will participation involve?</strong><br>
+                You will complete a short questionnaire and two digital
+                24-hour time diaries: one for a weekday and one for a
+                weekend day.
+            </div>
+
+        </section>
+
+
+        <!-- Study information -->
+        <section class="content-card" id="informationSections">
+
+            <h2 class="section-heading">Study information</h2>
+
+            <p class="section-description mb-4">
+                The following sections explain the purpose of the study,
+                what participation involves, how your information will
+                be protected and your rights as a participant.
+            </p>
+
+
+            <div class="accordion" id="studyAccordion">
+
+                <!-- About the study -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#aboutStudy">
+                            About the study and research team
+                        </button>
+                    </h2>
+
+                    <div id="aboutStudy" class="accordion-collapse collapse show"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <h3>Project title</h3>
+
+                            <p>
+                                <strong>
+                                    MUMTIME: Understanding Gender Inequality
+                                    through Time-Use Research: Mothers'
+                                    Everyday Lives and Time Poverty in
+                                    Cyprus and Beyond.
+                                </strong>
+                            </p>
+
+                            <h3>What is MUMTIME about?</h3>
+
+                            <p>
+                                MUMTIME is a research project exploring how
+                                mothers in Cyprus spend their time and how
+                                this relates to gender inequality and time
+                                poverty – the lack of sufficient time for
+                                everyday needs and activities.
+                            </p>
+
+                            <p>
+                                The research focuses on working mothers and
+                                examines the time they spend on paid work,
+                                housework, family care, personal activities
+                                and leisure.
+                            </p>
+
+                            <p>
+                                Our aim is to better understand mothers'
+                                everyday lives, the challenges they face
+                                because of time pressures, and how these
+                                experiences relate to gender equality
+                                and wellbeing.
+                            </p>
+
+                            <h3>Principal Investigators</h3>
+
+                            <p>
+                                <strong>Dr Elena Mylona</strong><br>
+                                Marie Skłodowska-Curie Postdoctoral Fellow<br>
+                                Department of Education, University of Cyprus<br>
+                                Email:
+                                <a href="mailto:mylona.elena@ucy.ac.cy">
+                                    mylona.elena@ucy.ac.cy
+                                </a>
+                            </p>
+
+                            <p>
+                                <strong>Dr Miranda Christou</strong><br>
+                                Associate Professor<br>
+                                Department of Education, University of Cyprus
+                            </p>
+
+                            <h3>Project duration</h3>
+
+                            <p>
+                                The MUMTIME project will run for 2.5 years,
+                                from September 2026 to March 2029.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Participation -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#participation">
+                            What will participation involve?
+                        </button>
+                    </h2>
+
+                    <div id="participation" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <h3>First phase: Questionnaire and time diaries</h3>
+
+                            <p>
+                                If you take part in the first phase of the
+                                study, you will be asked to complete:
+                            </p>
+
+                            <ul>
+                                <li>
+                                    A short questionnaire about yourself,
+                                    your family, your household and your
+                                    everyday circumstances.
+                                </li>
+                                <li>
+                                    Two digital 24-hour time diaries:
+                                    one for a weekday and one for a
+                                    weekend day.
+                                </li>
+                            </ul>
+
+                            <p>
+                                In each diary, you will record your
+                                activities throughout a 24-hour period.
+                                You will also be asked to indicate:
+                            </p>
+
+                            <ul>
+                                <li>Whether you were doing more than one activity at the same time.</li>
+                                <li>Who you were with.</li>
+                                <li>Where you were.</li>
+                                <li>Whether you were using electronic devices.</li>
+                                <li>How much you enjoyed each activity.</li>
+                            </ul>
+
+                            <h3>Second phase: Interviews (optional)</h3>
+
+                            <p>
+                                Some participants who meet the study
+                                criteria and have indicated that they
+                                are happy to be contacted may be invited
+                                to take part in the second phase.
+                            </p>
+
+                            <p>
+                                This involves an interview lasting
+                                approximately one hour. We will discuss
+                                your experiences of balancing paid work,
+                                family responsibilities, leisure and
+                                everyday activities.
+                            </p>
+
+                            <p>
+                                You will also have the opportunity to
+                                look back at your time diary and reflect
+                                on the activities you recorded.
+                            </p>
+
+                            <p>
+                                The interview will only be audio-recorded
+                                if you provide separate consent.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Risks -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#risks">
+                            Are there any risks or inconveniences?
+                        </button>
+                    </h2>
+
+                    <div id="risks" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <p>
+                                No significant physical risks are expected
+                                from participating in this research.
+                            </p>
+
+                            <p>
+                                The main inconvenience is the time required
+                                to complete the questionnaire and the two
+                                time diaries. Participants invited to the
+                                interview phase will need to allow
+                                additional time for the interview.
+                            </p>
+
+                            <p>
+                                Some questions may concern personal aspects
+                                of everyday life, including work, family
+                                responsibilities, caring responsibilities,
+                                time pressure, leisure and personal
+                                circumstances.
+                            </p>
+
+                            <p>
+                                You are not required to answer any question
+                                you do not wish to answer. You may take a
+                                break or stop participating at any time.
+                            </p>
+
+                            <p>
+                                There is a small possibility that reflecting
+                                on time pressure or difficulties balancing
+                                work and family responsibilities may cause
+                                discomfort or emotional distress. If this
+                                happens, the researcher will respond
+                                appropriately and, if necessary, provide
+                                information about relevant services or
+                                sources of psychological support.
+                            </p>
+
+                            <p>
+                                All necessary measures will be taken to
+                                protect the confidentiality and security
+                                of the information you provide.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Data collection -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#dataCollection">
+                            What information will be collected?
+                        </button>
+                    </h2>
+
+                    <div id="dataCollection" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <p>The research will collect:</p>
+
+                            <ul>
+                                <li>Responses to the questionnaire.</li>
+                                <li>Information recorded in the two 24-hour time diaries.</li>
+                                <li>
+                                    Interview responses and audio recordings,
+                                    for participants taking part in interviews
+                                    and only where separate recording consent
+                                    has been provided.
+                                </li>
+                            </ul>
+
+                            <p>
+                                Your identifying information will be stored
+                                separately from your research data. Research
+                                data will be coded so that your identity is
+                                not directly associated with your responses.
+                            </p>
+
+                            <p>
+                                Access to the data will be restricted to the
+                                Principal Investigators and authorised
+                                members of the research team, where necessary.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Data protection -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#dataProtection">
+                            How will my data be protected?
+                        </button>
+                    </h2>
+
+                    <div id="dataProtection" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <h3>Where will my data be stored?</h3>
+
+                            <p>
+                                Your research data will be stored securely
+                                on the servers of the University of Cyprus.
+                                Access will be restricted to authorised
+                                members of the research team.
+                            </p>
+
+                            <p>
+                                Identifying information will be stored
+                                separately from research responses.
+                                Research files will be accessed through
+                                password-protected computers.
+                            </p>
+
+                            <h3>How long will my data be kept?</h3>
+
+                            <p>
+                                Research data will be retained for up to
+                                10 years after publication of the relevant
+                                findings. After this period, only fully
+                                anonymised data will be retained for
+                                possible future research.
+                            </p>
+
+                            <h3>What happens to interview recordings?</h3>
+
+                            <p>
+                                Interview recordings will be deleted after
+                                transcription and verification.
+                            </p>
+
+                            <h3>Will artificial intelligence (AI) be used?</h3>
+
+                            <p>
+                                AI tools may be used to support interview
+                                transcription and data analysis. Any such
+                                use will take place under the research
+                                team's supervision and with measures in
+                                place to protect confidentiality.
+                            </p>
+
+                            <h3>Will my identity be protected?</h3>
+
+                            <p>
+                                Yes. Your identity will be protected in
+                                research publications. No information
+                                that could identify you will be published.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Benefits -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#benefits">
+                            Will I benefit from participating?
+                        </button>
+                    </h2>
+
+                    <div id="benefits" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <p>
+                                You should not expect any direct personal
+                                or financial benefit from taking part in
+                                the research.
+                            </p>
+
+                            <p>
+                                However, participation may give you an
+                                opportunity to reflect on your everyday
+                                activities, any time pressures you
+                                experience, and your leisure and family life.
+                            </p>
+
+                            <p>
+                                Your contribution will help improve
+                                understanding of mothers' everyday lives
+                                and experiences. The findings may also
+                                inform future research and discussions
+                                about time use, gender equality and
+                                mothers' wellbeing.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Research outcomes -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#researchOutcomes">
+                            How will the research findings be used?
+                        </button>
+                    </h2>
+
+                    <div id="researchOutcomes" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <p>
+                                The research will contribute to a better
+                                understanding of time use, time poverty
+                                and gender inequality among mothers in
+                                Cyprus and beyond.
+                            </p>
+
+                            <p>The findings may be used in:</p>
+
+                            <ul>
+                                <li>Academic publications.</li>
+                                <li>Policy recommendations and discussions.</li>
+                                <li>
+                                    Future research on time use, using the
+                                    adapted research diary.
+                                </li>
+                            </ul>
+
+                            <p>
+                                The project is funded by the European
+                                Union's Horizon Europe programme under
+                                the Marie Skłodowska-Curie Actions (MSCA).
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Withdrawal -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#withdrawal">
+                            Can I withdraw from the study?
+                        </button>
+                    </h2>
+
+                    <div id="withdrawal" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <p>
+                                Yes. Participation is entirely voluntary.
+                            </p>
+
+                            <p>
+                                You can withdraw from the research at any
+                                time, without giving a reason and without
+                                any negative consequences.
+                            </p>
+
+                            <p>
+                                You can also request the deletion of your
+                                data within six months of its collection,
+                                provided that the data have not yet been
+                                permanently anonymised or incorporated
+                                into completed analyses or publications.
+                            </p>
+
+                            <p>
+                                If you participate in the interview phase,
+                                you may withdraw from that phase
+                                independently of your participation in
+                                the questionnaire and time-diary phase.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Contact -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#contact">
+                            Who can I contact?
+                        </button>
+                    </h2>
+
+                    <div id="contact" class="accordion-collapse collapse"
+                        data-bs-parent="#studyAccordion">
+                        <div class="accordion-body">
+
+                            <h3>For questions or complaints about the research programme</h3>
+
+                            <div class="contact-detail">
+                                <strong>Ms Christina Georgiou Michaelides</strong><br>
+                                Administrative Staff, University of Cyprus<br>
+                                Telephone: 22892941<br>
+                                Email:
+                                <a href="mailto:georgiou.christina@ucy.ac.cy">
+                                    georgiou.christina@ucy.ac.cy
+                                </a>
+                            </div>
+
+                            <div class="contact-detail">
+                                <strong>Ms Anastasia Costa Dimitriou</strong><br>
+                                Administrative Staff, University of Cyprus<br>
+                                Telephone: 22892942<br>
+                                Email:
+                                <a href="mailto:costa.anastasia@ucy.ac.cy">
+                                    costa.anastasia@ucy.ac.cy
+                                </a>
+                            </div>
+
+                            <h3>For further information about the research</h3>
+
+                            <div class="contact-detail">
+                                <strong>Dr Elena Mylona</strong><br>
+                                Principal Investigator<br>
+                                Marie Skłodowska-Curie Postdoctoral Fellow<br>
+                                Department of Education, University of Cyprus<br>
+                                Email:
+                                <a href="mailto:mylona.elena@ucy.ac.cy">
+                                    mylona.elena@ucy.ac.cy
+                                </a>
+                            </div>
+
+                            <div class="contact-detail">
+                                <strong>Dr Miranda Christou</strong><br>
+                                Principal Investigator<br>
+                                Associate Professor<br>
+                                Department of Education, University of Cyprus
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Consent -->
+        <section class="content-card" id="consentSection">
+
+            <div class="eyebrow">Step 2</div>
+
+            <h2 class="section-heading">Your consent</h2>
+
+            <p class="section-description">
+                Thank you for taking the time to read the study information.
+                Before continuing, please confirm that you understand
+                the information and agree to participate.
+            </p>
+
+            <div class="info-note mb-4">
+                Please read each statement carefully. All four
+                confirmations are required to continue.
+            </div>
+
+            <form id="consentForm">
+
+                <div class="consent-statement">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                            id="consent1" required>
+                        <label class="form-check-label" for="consent1">
+                            I have read and understood the information
+                            provided about the MUMTIME research project.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="consent-statement">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                            id="consent2" required>
+                        <label class="form-check-label" for="consent2">
+                            I have had the opportunity to ask questions
+                            about the research.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="consent-statement">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                            id="consent3" required>
+                        <label class="form-check-label" for="consent3">
+                            I understand that my participation is voluntary
+                            and that I may withdraw under the conditions
+                            described in the study information.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="consent-statement">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                            id="consent4" required>
+                        <label class="form-check-label" for="consent4">
+                            I agree to participate in the MUMTIME research project.
+                        </label>
+                    </div>
+                </div>
+
+                <p class="text-secondary small mt-3">
+                    Your consent decision and the date and time of
+                    confirmation will be recorded as part of your
+                    research registration.
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Registration -->
+        <section class="content-card" id="registrationSection">
+
+            <div class="eyebrow">Step 3</div>
+
+            <h2 class="section-heading">Your registration</h2>
+
+            <p class="section-description">
+                The final step is to register your participation.
+                Please provide your details below so that we can
+                send your unique participant ID to your email address.
+            </p>
+
+            <div class="info-note mb-4">
+                <strong>Your privacy matters.</strong><br>
+                Your name and email address will be stored separately
+                from your research responses. Your participant ID
+                will be used to link your questionnaire and time-diary
+                responses without directly identifying you.
+            </div>
+
+            <form id="registrationForm">
+
+                <div class="mb-3">
+                    <label for="firstName" class="form-label">
+                        First name
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="firstName"
+                        name="firstName"
+                        placeholder="Enter your first name"
+                        autocomplete="given-name"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label for="surname" class="form-label">
+                        Surname
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="surname"
+                        name="surname"
+                        placeholder="Enter your surname"
+                        autocomplete="family-name"
+                        required
+                    >
+                </div>
+
+                <div class="mb-4">
+                    <label for="email" class="form-label">
+                        Email address
+                    </label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <p class="text-secondary small">
+                    Once you submit your registration, your unique
+                    participant ID will be sent to the email address
+                    you provide.
+                </p>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn primary-button">
+                        Submit consent and registration
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="alert alert-info mt-4 d-none" id="prototypeMessage">
+                This is a prototype of the registration page.
+                Your information has not been submitted. The registration,
+                consent-recording and email functions will be connected
+                by the development team.
+            </div>
+
+        </section>
+
+
+        <!-- Closing note -->
+        <div class="text-center px-3 mb-5">
+            <p class="text-secondary small">
+                Thank you for considering taking part in MUMTIME.
+                Your contribution is valuable to this research.
+            </p>
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <p class="mb-0">
+                Funded under:
+                <strong>Marie Skłodowska-Curie Actions (MSCA)</strong>
+                | Project: <strong>MUMTIME</strong>
+                | Grant agreement ID: <strong>101271573</strong>
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Page interactions -->
+    <script>
+
+        // Update progress indicator as participants scroll through the page
+        const step1 = document.getElementById("step1");
+        const step2 = document.getElementById("step2");
+        const step3 = document.getElementById("step3");
+        const progressFill = document.getElementById("progressFill");
+
+        const sections = [
+            document.getElementById("studyInformation"),
+            document.getElementById("consentSection"),
+            document.getElementById("registrationSection")
+        ];
+
+        function updateProgress() {
+            const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+
+            let currentStep = 0;
+
+            sections.forEach((section, index) => {
+                if (scrollPosition >= section.offsetTop) {
+                    currentStep = index;
+                }
+            });
+
+            const steps = [step1, step2, step3];
+
+            steps.forEach((step, index) => {
+                step.classList.remove("active", "completed");
+
+                if (index < currentStep) {
+                    step.classList.add("completed");
+                } else if (index === currentStep) {
+                    step.classList.add("active");
+                }
+            });
+
+            progressFill.style.width = (currentStep * 50) + "%";
+        }
+
+        window.addEventListener("scroll", updateProgress);
+        window.addEventListener("load", updateProgress);
+        window.addEventListener("resize", updateProgress);
+
+
+        // Prototype registration behaviour
+        // The developer will connect this form to the secure backend.
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const consentForm = document.getElementById("consentForm");
+
+            if (!consentForm.reportValidity()) {
+                document.getElementById("consentSection").scrollIntoView({
+                    behavior: "smooth"
+                });
+                return;
+            }
+
+            if (!this.reportValidity()) {
+                return;
+            }
+
+            document.getElementById("prototypeMessage").classList.remove("d-none");
+
+            document.getElementById("prototypeMessage").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
