@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,8 +33,8 @@
         }
 
         .mumtime-logo {
-            max-height: 105px;
-            max-width: 300px;
+            max-height: 210px;
+            max-width: 600px;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -291,6 +290,21 @@
             line-height: 1.7;
         }
 
+        /* Voucher message */
+        .voucher-note {
+            background: #f6f1e7;
+            border-left: 4px solid #b18b4a;
+            border-radius: 8px;
+            padding: 20px 22px;
+            color: #4f493e;
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        .voucher-note strong {
+            color: #343a40;
+        }
+
         .page-footer {
             padding: 25px 15px;
             text-align: center;
@@ -314,8 +328,8 @@
             }
 
             .mumtime-logo {
-                max-height: 75px;
-                max-width: 200px;
+                max-height: 150px;
+                max-width: 400px;
             }
 
             .main-container {
@@ -449,6 +463,29 @@
                 You will complete a short questionnaire and two digital
                 24-hour time diaries: one for a weekday and one for a
                 weekend day.
+            </div>
+
+            <div class="voucher-note mt-4">
+                <h2 class="h5 fw-bold mb-2">
+                    Your time matters — and we want to recognise it!
+                </h2>
+
+                <p class="mb-2">
+                    We know that time is precious, especially for mothers.
+                    By taking part, you will help us make women's time and
+                    the inequalities surrounding it more visible.
+                </p>
+
+                <p class="mb-0">
+                    As a thank-you for completing the entire study, you can
+                    receive a <strong>€10 voucher</strong>.
+                </p>
+
+                <p class="small mt-3 mb-0">
+                    <strong>Please note:</strong> The voucher will be offered
+                    to the first 250 women who complete the entire study.
+                    We will let participants know when this limit has been reached.
+                </p>
             </div>
 
         </section>
@@ -822,13 +859,16 @@
                         <div class="accordion-body">
 
                             <p>
-                                You should not expect any direct personal
-                                or financial benefit from taking part in
-                                the research.
+                                There may be no direct personal benefit from
+                                taking part in the research. However, as a
+                                thank-you, the first 250 women who complete
+                                the entire study will receive a €10 voucher.
+                                Participants will be informed when this limit
+                                has been reached.
                             </p>
 
                             <p>
-                                However, participation may give you an
+                                Participation may also give you an
                                 opportunity to reflect on your everyday
                                 activities, any time pressures you
                                 experience, and your leisure and family life.
@@ -1156,11 +1196,27 @@
 
             </form>
 
+            <!-- Prototype confirmation -->
             <div class="alert alert-info mt-4 d-none" id="prototypeMessage">
-                This is a prototype of the registration page.
-                Your information has not been submitted. The registration,
-                consent-recording and email functions will be connected
-                by the development team.
+
+                <h3 class="h5 fw-bold mb-2">Registration complete!</h3>
+
+                <p>
+                    Thank you for registering for the MUMTIME study.
+                    In the live platform, your unique participant ID
+                    will be sent to your email address.
+                </p>
+
+                <p>
+                    This is a prototype, so your information has not been
+                    submitted or saved. You can continue directly to the
+                    first questionnaire.
+                </p>
+
+                <a href="questionnaire.html" class="btn primary-button mt-2">
+                    Continue to the first questionnaire
+                </a>
+
             </div>
 
         </section>
@@ -1243,6 +1299,7 @@
 
 
         // Prototype registration behaviour
+        // No form information is transmitted or saved.
         // The developer will connect this form to the secure backend.
         document.getElementById("registrationForm").addEventListener("submit", function(event) {
 
