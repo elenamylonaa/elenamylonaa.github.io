@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,11 +34,12 @@
         }
 
         .mumtime-logo {
-            max-height: 210px;
-            max-width: 600px;
+            max-height: 65px;
+            max-width: 185px;
             width: auto;
             height: auto;
             object-fit: contain;
+            flex-shrink: 1;
         }
 
         .main-container {
@@ -290,21 +292,6 @@
             line-height: 1.7;
         }
 
-        /* Voucher message */
-        .voucher-note {
-            background: #f6f1e7;
-            border-left: 4px solid #b18b4a;
-            border-radius: 8px;
-            padding: 20px 22px;
-            color: #4f493e;
-            line-height: 1.7;
-            text-align: left;
-        }
-
-        .voucher-note strong {
-            color: #343a40;
-        }
-
         .page-footer {
             padding: 25px 15px;
             text-align: center;
@@ -328,8 +315,23 @@
             }
 
             .mumtime-logo {
-                max-height: 150px;
-                max-width: 400px;
+                max-height: 45px;
+                max-width: 125px;
+            }
+
+            .page-header .container > .d-flex {
+                flex-wrap: nowrap !important;
+                gap: 8px !important;
+            }
+
+            .page-header .d-flex.align-items-center {
+                gap: 8px !important;
+                flex-shrink: 0;
+            }
+
+            .page-header .logo {
+                max-height: 35px;
+                max-width: 75px;
             }
 
             .main-container {
@@ -383,7 +385,7 @@
     <!-- Header -->
     <header class="page-header">
         <div class="container">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex justify-content-between align-items-center flex-nowrap gap-3">
 
                 <img
                     src="mumtime-logo.jpg"
@@ -463,29 +465,6 @@
                 You will complete a short questionnaire and two digital
                 24-hour time diaries: one for a weekday and one for a
                 weekend day.
-            </div>
-
-            <div class="voucher-note mt-4">
-                <h2 class="h5 fw-bold mb-2">
-                    Your time matters — and we want to recognise it!
-                </h2>
-
-                <p class="mb-2">
-                    We know that time is precious, especially for mothers.
-                    By taking part, you will help us make women's time and
-                    the inequalities surrounding it more visible.
-                </p>
-
-                <p class="mb-0">
-                    As a thank-you for completing the entire study, you can
-                    receive a <strong>€10 voucher</strong>.
-                </p>
-
-                <p class="small mt-3 mb-0">
-                    <strong>Please note:</strong> The voucher will be offered
-                    to the first 250 women who complete the entire study.
-                    We will let participants know when this limit has been reached.
-                </p>
             </div>
 
         </section>
@@ -859,16 +838,13 @@
                         <div class="accordion-body">
 
                             <p>
-                                There may be no direct personal benefit from
-                                taking part in the research. However, as a
-                                thank-you, the first 250 women who complete
-                                the entire study will receive a €10 voucher.
-                                Participants will be informed when this limit
-                                has been reached.
+                                You should not expect any direct personal
+                                or financial benefit from taking part in
+                                the research.
                             </p>
 
                             <p>
-                                Participation may also give you an
+                                However, participation may give you an
                                 opportunity to reflect on your everyday
                                 activities, any time pressures you
                                 experience, and your leisure and family life.
@@ -1053,7 +1029,7 @@
             </p>
 
             <div class="info-note mb-4">
-                Please read each statement carefully. All four
+                Please read each statement carefully. All five
                 confirmations are required to continue.
             </div>
 
@@ -1098,6 +1074,16 @@
                         <input class="form-check-input" type="checkbox"
                             id="consent4" required>
                         <label class="form-check-label" for="consent4">
+                            I confirm that I am the mother of at least one child aged 10 or under.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="consent-statement">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                            id="consent5" required>
+                        <label class="form-check-label" for="consent5">
                             I agree to participate in the MUMTIME research project.
                         </label>
                     </div>
@@ -1196,27 +1182,11 @@
 
             </form>
 
-            <!-- Prototype confirmation -->
             <div class="alert alert-info mt-4 d-none" id="prototypeMessage">
-
-                <h3 class="h5 fw-bold mb-2">Registration complete!</h3>
-
-                <p>
-                    Thank you for registering for the MUMTIME study.
-                    In the live platform, your unique participant ID
-                    will be sent to your email address.
-                </p>
-
-                <p>
-                    This is a prototype, so your information has not been
-                    submitted or saved. You can continue directly to the
-                    first questionnaire.
-                </p>
-
-                <a href="questionnaire.html" class="btn primary-button mt-2">
-                    Continue to the first questionnaire
-                </a>
-
+                This is a prototype of the registration page.
+                Your information has not been submitted. The registration,
+                consent-recording and email functions will be connected
+                by the development team.
             </div>
 
         </section>
@@ -1299,7 +1269,6 @@
 
 
         // Prototype registration behaviour
-        // No form information is transmitted or saved.
         // The developer will connect this form to the secure backend.
         document.getElementById("registrationForm").addEventListener("submit", function(event) {
 
