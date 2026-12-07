@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Diary 1 | MUMTIME</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --diary-ink: #263b3b;
+      --diary-green: #315b55;
+      --diary-line: #dce5df;
+      --diary-bg: #f5f7f4;
+    }
+    body { background:var(--diary-bg); color:var(--diary-ink); font-family:Arial,sans-serif; min-height:100vh; }
+    .diary-header { background:#fff; border-bottom:1px solid var(--diary-line); }
+    .brand-logo { max-height:72px; max-width:220px; width:auto; object-fit:contain; }
+    .partner-logo { max-height:48px; max-width:130px; width:auto; object-fit:contain; }
+    .page { max-width:1120px; }
+    .page-title { font-weight:650; letter-spacing:-.02em; }
+    .subtle { color:#687875; }
+    .diary-shell { background:#fff; border:1px solid var(--diary-line); border-radius:18px; box-shadow:0 8px 28px rgba(30,55,48,.06); overflow:hidden; position:relative; }
+    .diary-preview { filter:blur(4px); opacity:.72; pointer-events:none; user-select:none; }
+    .diary-topline { background:#f7faf7; border-bottom:1px solid var(--diary-line); padding:15px 20px; }
+    .day-chip { background:#eaf1ec; color:var(--diary-green); border-radius:999px; padding:7px 12px; font-size:.82rem; font-weight:700; }
+    .timeline-wrap { padding:22px; overflow-x:auto; }
+    .time-ruler { display:grid; grid-template-columns:repeat(13,minmax(54px,1fr)); gap:0; margin-left:150px; color:#73817e; font-size:.72rem; min-width:850px; }
+    .time-ruler span { border-left:1px solid #e8eeea; padding:0 4px 8px; }
+    .diary-row { display:grid; grid-template-columns:140px minmax(850px,1fr); align-items:stretch; min-height:62px; border-top:1px solid #edf1ed; }
+    .row-name { display:flex; align-items:center; gap:8px; font-size:.88rem; font-weight:650; padding:12px 10px 12px 0; }
+    .row-icon { color:var(--diary-green); font-size:1.05rem; width:20px; text-align:center; }
+    .track { position:relative; display:grid; grid-template-columns:repeat(12,1fr); min-height:62px; background:repeating-linear-gradient(to right,transparent 0,transparent calc(8.333% - 1px),#e8eeea calc(8.333% - 1px),#e8eeea 8.333%); }
+    .activity { display:flex; align-items:center; justify-content:center; margin:7px 2px; border-radius:7px; font-size:.76rem; font-weight:650; color:#344541; padding:4px; min-width:0; text-align:center; }
+    .sleep { background:#dce7f2; } .care { background:#f4e3c9; } .work { background:#e9e3d3; } .meal { background:#dcecdf; } .travel { background:#f0dfe5; } .leisure { background:#e7e0f1; }
+    .placeholder-overlay { max-width:590px; width:calc(100% - 32px); position:absolute; z-index:3; top:50%; left:50%; transform:translate(-50%,-50%); }
+    .placeholder-card { background:#fff; border:1px solid #cbd9d0; border-top:5px solid var(--diary-green); border-radius:18px; padding:30px 32px; text-align:center; box-shadow:0 14px 36px rgba(30,55,48,.13); }
+    .placeholder-icon { width:54px; height:54px; border-radius:50%; display:grid; place-items:center; margin:0 auto 15px; background:#edf4ef; color:var(--diary-green); font-size:1.5rem; }
+    .primary-link { display:inline-block; background:var(--diary-green); color:#fff; border-radius:999px; padding:12px 24px; font-weight:650; text-decoration:none; }
+    .primary-link:hover { background:#244741; color:#fff; }
+    .mock-label { display:inline-block; background:#f3f5f2; border:1px solid var(--diary-line); color:#667570; border-radius:999px; padding:5px 10px; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; font-weight:700; }
+    .field-legend { display:flex; flex-wrap:wrap; gap:12px 20px; padding:0 22px 18px; color:#667570; font-size:.78rem; }
+    .legend-dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+    .footer { color:#78827f; font-size:.76rem; }
+    @media(max-width:600px) {
+      .brand-logo { max-height:52px; max-width:145px; }
+      .partner-logo { max-height:34px; max-width:76px; }
+      .page { padding-left:12px; padding-right:12px; }
+      .timeline-wrap { padding:15px 12px; }
+      .placeholder-card { padding:25px 20px; }
+      .diary-topline { padding:13px 15px; }
+    }
+  </style>
+</head>
+<body>
+<header class="diary-header py-3">
+  <div class="container d-flex align-items-center justify-content-between gap-3">
+    <img src="mumtime-logo-transparent.png" alt="MUMTIME" class="brand-logo">
+    <div class="d-flex align-items-center gap-3">
+      <img src="EU-logo.png" alt="European Union" class="partner-logo">
+      <img src="UCY-eng-logo.png" alt="University of Cyprus" class="partner-logo">
+    </div>
+  </div>
+</header>
+
+<main class="container page py-4 py-md-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+      <div class="mock-label mb-2">MUMTIME · Time diary 1</div>
+      <h1 class="page-title h2 mb-1">Your time diary</h1>
+      <p class="subtle mb-0">A visual record of your day, from 04:00 to 04:00.</p>
+    </div>
+    <span class="day-chip">Illustrative testing page</span>
+  </div>
+
+  <section class="diary-shell" aria-label="Illustrative time diary interface">
+    <div class="diary-preview">
+    <div class="diary-topline d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="fw-semibold">Your day at a glance</div>
+      <div class="small subtle">Example layout only · No activities are being recorded</div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="time-ruler">
+        <span>04:00</span><span>06:00</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span>
+      </div>
+
+      <div class="diary-row">
+        <div class="row-name"><span class="row-icon">★</span>Primary activity</div>
+        <div class="track">
+          <div class="activity sleep" style="grid-column:1 / 3">Sleeping</div>
+          <div class="activity care" style="grid-column:3 / 4">Care</div>
+          <div class="activity work" style="grid-column:4 / 7">Paid work</div>
+          <div class="activity meal" style="grid-column:7 / 8">Meal</div>
+          <div class="activity work" style="grid-column:8 / 10">Paid work</div>
+          <div class="activity leisure" style="grid-column:10 / 11">Leisure</div>
+          <div class="activity sleep" style="grid-column:11 / 13">Sleeping</div>
+        </div>
+      </div>
+      <div class="diary-row">
+        <div class="row-name"><span class="row-icon">＋</span>Secondary activity</div>
+        <div class="track">
+          <div class="activity care" style="grid-column:3 / 4">Childcare</div>
+          <div class="activity meal" style="grid-column:7 / 8">Eating</div>
+          <div class="activity care" style="grid-column:10 / 11">Family time</div>
+        </div>
+      </div>
+      <div class="diary-row">
+        <div class="row-name"><span class="row-icon">⌂</span>Location</div>
+        <div class="track">
+          <div class="activity sleep" style="grid-column:1 / 4">Home</div>
+          <div class="activity work" style="grid-column:4 / 10">Work / elsewhere</div>
+          <div class="activity sleep" style="grid-column:10 / 13">Home</div>
+        </div>
+      </div>
+      <div class="diary-row">
+        <div class="row-name"><span class="row-icon">◎</span>Who were you with?</div>
+        <div class="track">
+          <div class="activity sleep" style="grid-column:1 / 3">Alone</div>
+          <div class="activity care" style="grid-column:3 / 4">Child(ren)</div>
+          <div class="activity work" style="grid-column:4 / 10">Colleagues / alone</div>
+          <div class="activity care" style="grid-column:10 / 13">Family</div>
+        </div>
+      </div>
+      <div class="diary-row">
+        <div class="row-name"><span class="row-icon">▣</span>Device use</div>
+        <div class="track">
+          <div class="activity work" style="grid-column:4 / 7">Computer</div>
+          <div class="activity work" style="grid-column:8 / 9">Computer</div>
+          <div class="activity leisure" style="grid-column:10 / 11">Phone</div>
+        </div>
+      </div>
+      <div class="diary-row">
+        <div class="row-name"><span class="row-icon">♡</span>Enjoyment</div>
+        <div class="track">
+          <div class="activity sleep" style="grid-column:1 / 3">—</div>
+          <div class="activity care" style="grid-column:3 / 4">5</div>
+          <div class="activity work" style="grid-column:4 / 7">4</div>
+          <div class="activity meal" style="grid-column:7 / 8">6</div>
+          <div class="activity work" style="grid-column:8 / 10">4</div>
+          <div class="activity leisure" style="grid-column:10 / 11">7</div>
+          <div class="activity sleep" style="grid-column:11 / 13">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-legend">
+      <span><i class="legend-dot sleep"></i>Sleep / home</span>
+      <span><i class="legend-dot care"></i>Care</span>
+      <span><i class="legend-dot work"></i>Work</span>
+      <span><i class="legend-dot meal"></i>Meals</span>
+      <span><i class="legend-dot leisure"></i>Leisure</span>
+    </div>
+
+    </div>
+
+    <div class="placeholder-overlay">
+      <div class="placeholder-card">
+        <div class="placeholder-icon">◷</div>
+        <div class="mock-label mb-3">Testing version</div>
+        <h2 class="h4 fw-bold mb-3">This was supposed to be Time Diary 1</h2>
+        <p class="subtle mb-4">The live MUMTIME platform will display the ELiDDI time diary here. This blurred view is only a placeholder and does not record or save any activities.</p>
+        <a class="primary-link" href="followup1.html">Click here to move to the first follow-up questionnaire <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer text-center mt-4 mb-0">Funded under: Marie Skłodowska-Curie Actions (MSCA) | Project: MUMTIME | Grant agreement ID: 101271573</p>
+</main>
+</body>
+</html>
