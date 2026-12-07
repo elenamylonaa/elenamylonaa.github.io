@@ -23,54 +23,61 @@
     }
 
     .welcome-intro p {
-      line-height: 1.75;
+      line-height: 1.7;
+      color: #444;
     }
 
+    /* Three participation boxes */
     .participation-steps {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin: 2rem 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 35px 0;
     }
 
     .participation-step {
-      padding: 1.5rem 1rem;
+      background: #fff;
+      border: 1px solid #e5e5e5;
       border-radius: 18px;
+      padding: 25px 18px;
       text-align: center;
-      background: white;
-      border: 1px solid rgba(34, 38, 63, 0.08);
+      box-shadow: 0 3px 12px rgba(34, 38, 63, 0.05);
     }
 
     .participation-step .step-number {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--sage);
       color: var(--navy);
       font-weight: 700;
-      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+      margin: 0 auto 15px;
     }
 
     .participation-step h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--navy);
       font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .participation-step p {
-      font-size: 0.92rem;
-      margin-bottom: 0;
+      font-size: 0.93rem;
+      line-height: 1.55;
       color: #555;
+      margin: 0;
     }
 
+    /* Voucher announcement */
     .voucher-notice {
       background: var(--cream);
       border-radius: 18px;
-      padding: 1.4rem 1.5rem;
-      margin: 2rem 0;
+      padding: 25px 20px;
+      margin: 30px 0;
       text-align: center;
     }
 
@@ -78,26 +85,33 @@
       color: var(--navy);
       font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 12px;
     }
 
     .voucher-amount {
       font-size: 1.8rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 0.5rem;
+      margin-bottom: 10px;
     }
 
     .voucher-notice p {
-      margin-bottom: 0.4rem;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 8px;
     }
 
     .welcome-actions {
       text-align: center;
-      margin-top: 2rem;
+      margin-top: 30px;
     }
 
-    @media (max-width: 650px) {
+    /* Header refinements */
+    .mumtime-page-heading .mumtime-eyebrow {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
       .participation-steps {
         grid-template-columns: 1fr;
       }
@@ -115,9 +129,7 @@
     </div>
 
     <div class="mumtime-page-heading">
-      <p class="mumtime-eyebrow">Motherhood, Time and Inequality in Cyprus</p>
       <h1>Welcome to MUMTIME</h1>
-      <p>Understanding mothers' everyday lives through time</p>
     </div>
 
     <div class="mumtime-institutional-logos">
@@ -126,19 +138,6 @@
     </div>
 
   </header>
-
-  <!-- Progress indicator -->
-  <div class="mumtime-progress" aria-label="Study progress">
-    <span class="progress-dot is-current"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-  </div>
 
   <!-- Main content -->
   <main class="mumtime-main">
@@ -166,11 +165,11 @@
         </p>
       </div>
 
-      <!-- Participation steps -->
+      <!-- Participation information boxes -->
       <div class="participation-steps">
 
         <div class="participation-step">
-          <span class="step-number">1</span>
+          <div class="step-number">1</div>
           <h3>Questionnaire</h3>
           <p>
             Tell us a little about yourself, your household and your
@@ -179,7 +178,7 @@
         </div>
 
         <div class="participation-step">
-          <span class="step-number">2</span>
+          <div class="step-number">2</div>
           <h3>Weekday diary</h3>
           <p>
             Record how you spend your time over one 24-hour weekday.
@@ -187,7 +186,7 @@
         </div>
 
         <div class="participation-step">
-          <span class="step-number">3</span>
+          <div class="step-number">3</div>
           <h3>Weekend diary</h3>
           <p>
             Complete a second 24-hour diary covering one weekend day.
@@ -200,9 +199,7 @@
       <div class="voucher-notice">
         <h3>A little thank-you for your time!</h3>
 
-        <div class="voucher-amount">
-          25 × €50 vouchers
-        </div>
+        <div class="voucher-amount">25 × €50 vouchers</div>
 
         <p>
           Complete the study for a chance to win one of
@@ -210,7 +207,10 @@
         </p>
 
         <p>
-          <strong>That's a 1 in 10 chance of winning for the first 250 eligible mothers who complete our study!</strong>
+          <strong>
+            That's a 1 in 10 chance of winning for the first 250 eligible
+            mothers who complete our study!
+          </strong>
         </p>
 
         <p class="mumtime-muted">
@@ -225,9 +225,7 @@
           valuable evidence to research and policy.
         </p>
 
-        <p>
-          Thank you for considering being part of this study.
-        </p>
+        <p>Thank you for considering being part of this study.</p>
       </div>
 
       <div class="welcome-actions">
