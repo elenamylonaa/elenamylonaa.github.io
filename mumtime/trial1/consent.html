@@ -14,25 +14,46 @@
     >
 
     <style>
-        :root {
-            --mumtime-green: #477c70;
-            --mumtime-green-dark: #35665b;
-            --mumtime-bg: #f7f6f2;
-        }
-
         body {
-            background-color: var(--mumtime-bg);
+            background-color: #f7f6f2;
             font-family: Arial, sans-serif;
             color: #333333;
             min-height: 100vh;
         }
 
         .page-header {
-            padding: 18px 0;
+            padding: 22px 0;
+        }
+
+        .header-layout {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-title {
+            margin: 0;
+            color: #263b50;
+            font-size: 1.35rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .header-left {
+            justify-self: start;
+        }
+
+        .header-right {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 18px;
         }
 
         .logo {
-            max-height: 55px;
+            max-height: 58px;
             max-width: 150px;
             width: auto;
             height: auto;
@@ -40,12 +61,11 @@
         }
 
         .mumtime-logo {
-            max-height: 75px;
-            max-width: 220px;
+            max-height: 62px;
+            max-width: 175px;
             width: auto;
             height: auto;
             object-fit: contain;
-            flex-shrink: 1;
         }
 
         .main-container {
@@ -57,14 +77,14 @@
         .content-card {
             background-color: #ffffff;
             border-radius: 16px;
-            padding: 30px 34px;
+            padding: 35px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
             margin-bottom: 22px;
         }
 
         .intro-card {
             text-align: center;
-            padding: 38px 36px;
+            padding: 45px 40px;
         }
 
         .intro-card h1 {
@@ -145,17 +165,17 @@
         }
 
         .step.active .step-number {
-            background: var(--mumtime-green);
+            background: #343a40;
             color: #ffffff;
         }
 
         .step.completed {
-            color: var(--mumtime-green);
+            color: #536b5a;
         }
 
         .step.completed .step-number {
             background: #e2eee5;
-            color: var(--mumtime-green);
+            color: #536b5a;
         }
 
         .progress-line {
@@ -169,7 +189,7 @@
         .progress-line-fill {
             height: 100%;
             width: 0%;
-            background: var(--mumtime-green);
+            background: #657d6b;
             transition: width 0.3s ease;
         }
 
@@ -248,8 +268,8 @@
         }
 
         .form-check-input:checked {
-            background-color: var(--mumtime-green);
-            border-color: var(--mumtime-green);
+            background-color: #536b5a;
+            border-color: #536b5a;
         }
 
         .form-check-label {
@@ -270,12 +290,12 @@
         }
 
         .form-control:focus {
-            border-color: var(--mumtime-green);
-            box-shadow: 0 0 0 0.2rem rgba(71, 124, 112, 0.15);
+            border-color: #879889;
+            box-shadow: 0 0 0 0.2rem rgba(83, 107, 90, 0.12);
         }
 
         .primary-button {
-            background-color: var(--mumtime-green);
+            background-color: #343a40;
             color: #ffffff;
             border: none;
             border-radius: 30px;
@@ -284,13 +304,13 @@
         }
 
         .primary-button:hover {
-            background-color: var(--mumtime-green-dark);
+            background-color: #555d65;
             color: #ffffff;
         }
 
         .info-note {
             background: #f4f6f3;
-            border-left: 4px solid var(--mumtime-green);
+            border-left: 4px solid #879889;
             border-radius: 6px;
             padding: 16px 18px;
             color: #555555;
@@ -307,37 +327,45 @@
         }
 
         a {
-            color: var(--mumtime-green);
+            color: #536b5a;
         }
 
         @media (max-width: 576px) {
             .page-header {
-                padding: 18px 0;
+                padding: 15px 0;
+            }
+
+            .header-layout {
+                grid-template-columns: auto 1fr;
+                grid-template-areas:
+                    "brand logos"
+                    "title title";
+                row-gap: 12px;
+            }
+
+            .header-left {
+                grid-area: brand;
+            }
+
+            .header-title {
+                grid-area: title;
+                font-size: 1.15rem;
+                white-space: normal;
+            }
+
+            .header-right {
+                grid-area: logos;
+                gap: 9px;
             }
 
             .logo {
-                max-height: 45px;
-                max-width: 115px;
+                max-height: 36px;
+                max-width: 78px;
             }
 
             .mumtime-logo {
-                max-height: 45px;
+                max-height: 43px;
                 max-width: 125px;
-            }
-
-            .page-header .container > .d-flex {
-                flex-wrap: nowrap !important;
-                gap: 8px !important;
-            }
-
-            .page-header .d-flex.align-items-center {
-                gap: 8px !important;
-                flex-shrink: 0;
-            }
-
-            .page-header .logo {
-                max-height: 35px;
-                max-width: 75px;
             }
 
             .main-container {
@@ -391,28 +419,29 @@
     <!-- Header -->
     <header class="page-header">
         <div class="container">
-            <div class="d-flex justify-content-between align-items-center flex-nowrap gap-3">
+            <div class="header-layout">
+                <div class="header-left">
+                    <img
+                        src="mumtime-logo-transparent.png"
+                        alt="MUMTIME project logo"
+                        class="mumtime-logo"
+                    >
+                </div>
 
-                <img
-                    src="mumtime-logo-transparent.png"
-                    alt="MUMTIME project logo"
-                    class="mumtime-logo"
-                >
+                <h1 class="header-title">Study Information and Consent</h1>
 
-                <div class="d-flex align-items-center gap-3">
+                <div class="header-right">
                     <img
                         src="EU-logo.png"
                         alt="European Union logo"
                         class="logo"
                     >
-
                     <img
                         src="UCY-eng-logo.png"
                         alt="University of Cyprus logo"
                         class="logo"
                     >
                 </div>
-
             </div>
         </div>
     </header>
@@ -473,20 +502,6 @@
                 weekend day.
             </div>
 
-            <div class="info-note text-start mt-3">
-                <strong>Who can take part?</strong><br>
-                You must be a mother, live in Cyprus and have at least
-                one child aged 10 or under.
-            </div>
-
-            <div class="info-note text-start mt-3">
-                <strong>Important: withdrawing your data</strong><br>
-                Your data will be fully anonymised six months after overall
-                data collection ends. If you want your data deleted, contact
-                the research team before then. After anonymisation, your
-                data can no longer be identified or removed.
-            </div>
-
         </section>
 
 
@@ -517,25 +532,67 @@
                     <div id="aboutStudy" class="accordion-collapse collapse show"
                         data-bs-parent="#studyAccordion">
                         <div class="accordion-body">
-                            <p><strong>MUMTIME: Understanding Gender Inequality through Time-Use Research: Mothers' Everyday Lives and Time Poverty in Cyprus and Beyond</strong></p>
+
+                            <h3>Project title</h3>
 
                             <p>
-                                MUMTIME explores how mothers in Cyprus spend their time,
-                                focusing on paid work, housework, family care, personal
-                                activities and leisure. It examines how everyday time
-                                pressures relate to gender inequality and time poverty.
+                                <strong>
+                                    MUMTIME: Understanding Gender Inequality
+                                    through Time-Use Research: Mothers'
+                                    Everyday Lives and Time Poverty in
+                                    Cyprus and Beyond.
+                                </strong>
                             </p>
 
-                            <p class="mb-2">
-                                <strong>Research team</strong><br>
-                                <strong>Dr Elena Mylona</strong>, Marie Skłodowska-Curie
-                                Postdoctoral Fellow, Department of Education, University
-                                of Cyprus —
-                                <a href="mailto:mylona.elena@ucy.ac.cy">mylona.elena@ucy.ac.cy</a><br>
-                                <strong>Dr Miranda Christou</strong>, Associate Professor,
-                                Department of Education, University of Cyprus.
+                            <h3>What is MUMTIME about?</h3>
+
+                            <p>
+                                MUMTIME is a research project exploring how
+                                mothers in Cyprus spend their time and how
+                                this relates to gender inequality and time
+                                poverty – the lack of sufficient time for
+                                everyday needs and activities.
                             </p>
-                            <p class="mb-0"><strong>Project duration:</strong> September 2026–March 2029 (2.5 years).</p>
+
+                            <p>
+                                The research focuses on working mothers and
+                                examines the time they spend on paid work,
+                                housework, family care, personal activities
+                                and leisure.
+                            </p>
+
+                            <p>
+                                Our aim is to better understand mothers'
+                                everyday lives, the challenges they face
+                                because of time pressures, and how these
+                                experiences relate to gender equality
+                                and wellbeing.
+                            </p>
+
+                            <h3>Principal Investigators</h3>
+
+                            <p>
+                                <strong>Dr Elena Mylona</strong><br>
+                                Marie Skłodowska-Curie Postdoctoral Fellow<br>
+                                Department of Education, University of Cyprus<br>
+                                Email:
+                                <a href="mailto:mylona.elena@ucy.ac.cy">
+                                    mylona.elena@ucy.ac.cy
+                                </a>
+                            </p>
+
+                            <p>
+                                <strong>Dr Miranda Christou</strong><br>
+                                Associate Professor<br>
+                                Department of Education, University of Cyprus
+                            </p>
+
+                            <h3>Project duration</h3>
+
+                            <p>
+                                The MUMTIME project will run for 2.5 years,
+                                from September 2026 to March 2029.
+                            </p>
 
                         </div>
                     </div>
@@ -764,15 +821,11 @@
                             <h3>How long will my data be kept?</h3>
 
                             <p>
-                                Identifying information and the information
-                                linking your identity to your research data
-                                will be securely deleted, and your research
-                                data will be fully anonymised, six months
-                                after the overall data collection period ends.
-                                Fully anonymised research data will be retained
-                                for up to 10 years after publication of the
-                                relevant findings to support research
-                                verification and reproducibility.
+                                Research data will be retained for up to
+                                10 years after publication of the relevant
+                                findings. After this period, only fully
+                                anonymised data will be retained for
+                                possible future research.
                             </p>
 
                             <h3>What happens to interview recordings?</h3>
@@ -818,32 +871,27 @@
                     <div id="benefits" class="accordion-collapse collapse"
                         data-bs-parent="#studyAccordion">
                         <div class="accordion-body">
-                            <p>
-                                After completing each time diary, you will receive
-                                a summary of your day, helping you see how you
-                                spend your time across different activities.
-                            </p>
 
-                            <h3>Prize draw</h3>
                             <p>
-                                Twenty-five €50 vouchers will be awarded by a
-                                prize draw among the first 250 eligible participants
-                                who complete all parts of the study: the questionnaire,
-                                the weekday time diary and its follow-up, and the
-                                weekend time diary and its follow-up.
-                            </p>
-                            <p>
-                                Winners can choose a voucher from <strong>Zara,
-                                Public or Wolt</strong>. The University of Cyprus
-                                may request further details from winners to arrange
-                                delivery of their chosen voucher.
+                                You should not expect any direct personal
+                                or financial benefit from taking part in
+                                the research.
                             </p>
 
                             <p>
-                                Your participation will also contribute to a better
-                                understanding of mothers' everyday lives and may
-                                inform future research and discussions about time use,
-                                gender equality and wellbeing.
+                                However, participation may give you an
+                                opportunity to reflect on your everyday
+                                activities, any time pressures you
+                                experience, and your leisure and family life.
+                            </p>
+
+                            <p>
+                                Your contribution will help improve
+                                understanding of mothers' everyday lives
+                                and experiences. The findings may also
+                                inform future research and discussions
+                                about time use, gender equality and
+                                mothers' wellbeing.
                             </p>
 
                         </div>
@@ -919,11 +967,13 @@
                             </p>
 
                             <p>
-                                You can request the deletion of your identifiable
-                                data up until six months after the overall data
-                                collection period ends. After this point, your data
-                                will be fully anonymised and it will no longer be
-                                possible to identify or remove your individual data.
+                                You can also request the deletion of your
+                                identifiable data up until six months after
+                                the overall data collection period has ended.
+                                After this point, the data will be fully
+                                anonymised and it will no longer be possible
+                                to identify and remove your individual
+                                research data.
                             </p>
 
                             <p>
@@ -1016,7 +1066,7 @@
             </p>
 
             <div class="info-note mb-4">
-                Please read each statement carefully. All six
+                Please read each statement carefully. All five
                 confirmations are required to continue.
             </div>
 
@@ -1061,7 +1111,7 @@
                         <input class="form-check-input" type="checkbox"
                             id="consent4" required>
                         <label class="form-check-label" for="consent4">
-                            I confirm that I am the mother of at least one child aged 10 or under.
+                            I confirm that I am the mother of at least one child aged 10 or under and that I reside in Cyprus.
                         </label>
                     </div>
                 </div>
@@ -1071,16 +1121,6 @@
                         <input class="form-check-input" type="checkbox"
                             id="consent5" required>
                         <label class="form-check-label" for="consent5">
-                            I confirm that I reside in Cyprus.
-                        </label>
-                    </div>
-                </div>
-
-                <div class="consent-statement">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox"
-                            id="consent6" required>
-                        <label class="form-check-label" for="consent6">
                             I agree to participate in the MUMTIME research project.
                         </label>
                     </div>
@@ -1180,15 +1220,10 @@
             </form>
 
             <div class="alert alert-info mt-4 d-none" id="prototypeMessage">
-                <p class="mb-2">
-                    <strong>This is a demo.</strong> Your information has not
-                    been submitted. The registration, consent-recording and
-                    email functions will be connected by the development team.
-                </p>
-                <a href="questionnaire.html" class="fw-semibold">
-                    Click here to continue the demo as if you had received
-                    your participant ID by email.
-                </a>
+                This is a prototype of the registration page.
+                Your information has not been submitted. The registration,
+                consent-recording and email functions will be connected
+                by the development team.
             </div>
 
         </section>
