@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MUMTIME | Participant questionnaire</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
     :root {
       --mumtime-ink: #263b3b;
@@ -14,7 +15,12 @@
     }
     body { background: #f6f7f5; color: var(--mumtime-ink); font-family: Arial, sans-serif; }
     .site-header, .site-footer { background: #fff; }
-    .site-header { border-bottom: 1px solid var(--mumtime-line); }
+    .site-header { border-bottom: 1px solid var(--mumtime-line); background: linear-gradient(115deg, #f1eefa 0%, #fbf0ef 52%, #edf4ef 100%); position: relative; overflow: hidden; }
+    .header-inner { position: relative; z-index: 1; min-height: 112px; }
+    .header-title { color: var(--mumtime-ink); font-size: clamp(1.25rem, 2.5vw, 1.8rem); font-weight: 600; text-align: center; }
+    .site-header::before, .site-header::after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); opacity: .35; pointer-events: none; }
+    .site-header::before { width: 210px; height: 150px; background: #d9cdec; left: 22%; top: -90px; }
+    .site-header::after { width: 190px; height: 150px; background: #d8e9dc; right: 12%; bottom: -105px; }
     .mumtime-logo { max-height: 150px; max-width: 400px; width: auto; height: auto; }
     .partner-logo { max-height: 55px; max-width: 150px; width: auto; height: auto; object-fit: contain; }
     .page-wrap { max-width: 920px; }
@@ -35,30 +41,35 @@
     .form-control:focus, .form-select:focus, .form-check-input:focus { border-color: #7a9c91; box-shadow: 0 0 0 .2rem rgba(49,91,85,.15); }
     .hint { color: #637371; font-size: .9rem; }
     .matrix-row { border: 1px solid var(--mumtime-line); border-radius: 12px; padding: 1rem; margin-bottom: .8rem; }
-    .matrix-options { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-    .matrix-options .form-check { margin: 0; }
+    .matrix-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .55rem; }
+    .matrix-options .form-check { margin: 0; padding: .5rem .55rem .5rem 1.8rem; border: 1px solid #e6ece7; border-radius: 9px; background: #fbfcfb; }
     .matrix-options .form-check-label { line-height: 1.35; }
     .eligibility-note { border-left: 4px solid var(--mumtime-green); background: #eef4f0; }
     .conditional-details[hidden] { display: none !important; }
+    .matrix-row legend { line-height: 1.45; }
+    .header-title { letter-spacing: .02em; }
     .section-panel { display: none; }
     .section-panel.active { display: block; }
     .step-label { font-size: .85rem; color: #667875; }
     .required-note { font-size: .88rem; color: #667875; }
     .site-footer { border-top: 1px solid var(--mumtime-line); }
     @media (max-width: 575.98px) {
-      .mumtime-logo { max-height: 100px; max-width: 260px; }
+      .mumtime-logo { max-height: 70px; max-width: 190px; }
+      .header-inner { min-height: 90px; }
+      .header-title { width: 100%; order: 3; }
       .partner-logo { max-height: 42px; max-width: 105px; }
       .survey-card { border-radius: 14px; }
-      .matrix-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem .5rem; }
+      .matrix-options { display: grid; grid-template-columns: 1fr; gap: .55rem; }
       .matrix-options .form-check { min-width: 0; }
-      .matrix-options .form-check-label { font-size: .88rem; }
+      .matrix-options .form-check-label { font-size: .9rem; }
     }
   </style>
 </head>
 <body>
 <header class="site-header py-3">
-  <div class="container d-flex align-items-center justify-content-between gap-3 flex-wrap">
-    <img src="mumtime-logo.jpg" class="mumtime-logo" alt="MUMTIME">
+  <div class="container header-inner d-flex align-items-center justify-content-between gap-3 flex-wrap">
+    <img src="mumtime-logo-transparent.png" class="mumtime-logo" alt="MUMTIME">
+    <div class="header-title flex-grow-1">MUMTIME</div>
     <div class="d-flex align-items-center gap-3 ms-auto">
       <img src="EU-logo.png" class="partner-logo" alt="European Union">
       <img src="UCY-eng-logo.png" class="partner-logo" alt="University of Cyprus">
@@ -67,9 +78,9 @@
 </header>
 
 <main class="container page-wrap py-4 py-md-5">
-  <div class="alert eligibility-note mb-4" role="note">
+  <div id="eligibilityReminder" class="alert eligibility-note mb-4" role="note">
     <strong>Important eligibility reminder</strong>
-    <p class="mb-0 mt-1">This questionnaire is intended only for mothers who have at least one child under the age of 10 and currently reside in Cyprus. If you do not meet both criteria, please do not continue.</p>
+    <p class="mb-0 mt-1">This questionnaire is intended only for mothers who have at least one child aged 10 or under and currently reside in Cyprus. If you do not meet both criteria, please do not continue.</p>
   </div>
 
   <!-- Participant ID gate -->
@@ -95,9 +106,6 @@
     <div class="progress mb-4" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
       <div class="progress-bar" id="progressBar" style="width:14.3%"></div>
     </div>
-    <h1 class="h2 mb-2">About you and your everyday life</h1>
-    <p class="hint mb-3">This questionnaire asks about your background, household, everyday routines and experiences of time. Please answer based on your current circumstances unless a question specifies a different time period. You can move between sections using the buttons below.</p>
-    <p class="hint mb-4"><strong>Please remember:</strong> participation is for mothers who have at least one child under 10 and reside in Cyprus.</p>
     <p class="required-note mb-4"><span class="text-danger">*</span> Required questions. You may choose “Prefer not to say” where this option is available.</p>
 
     <form id="questionnaireForm" novalidate>
@@ -109,7 +117,10 @@
         <div class="question-block">
           <div class="d-flex gap-3"><span class="question-number">1</span><div class="flex-grow-1">
             <label for="nationality" class="form-label fw-semibold">What is your nationality? <span class="text-danger">*</span></label>
-            <input id="nationality" name="nationality" class="form-control" required>
+            <select id="nationality" name="nationality" class="form-select" required>
+              <option value="">Please select</option><option value="Cypriot">Cypriot</option><option value="Greek">Greek</option><option value="Other">Other – specify</option>
+            </select>
+            <input id="nationalityOther" name="nationality_other" class="form-control mt-2" placeholder="Please specify your nationality" hidden disabled>
           </div></div>
         </div>
 
@@ -125,7 +136,6 @@
             <fieldset><legend class="form-label fw-semibold">How do you describe your gender? <span class="text-danger">*</span></legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Woman" required> <span class="form-check-label">Woman</span></label>
-                <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Man"> <span class="form-check-label">Man</span></label>
                 <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Non-binary / another gender"> <span class="form-check-label">Non-binary / another gender</span></label>
                 <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
                 <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Self-describe"> <span class="form-check-label">I prefer to self-describe</span></label>
@@ -158,7 +168,38 @@
               </div>
             </fieldset>
             <div id="workHoursWrap" class="mt-3" hidden><label for="workHours" class="form-label">How many hours do you usually work per week (including paid overtime)?</label><div class="input-group" style="max-width:220px"><input type="number" min="0" max="168" id="workHours" name="work_hours" class="form-control"><span class="input-group-text">hours</span></div></div>
-            <input class="form-control mt-2" name="employment_other" id="employmentOther" placeholder="Please specify" hidden>
+            <div id="unemployedDetails" class="conditional-details mt-3" hidden>
+              <div class="mb-3">
+                <label for="unemployedDuration" class="form-label fw-semibold">1. How long have you been out of paid work? <span class="text-danger">*</span></label>
+                <select id="unemployedDuration" name="unemployed_duration" class="form-select" disabled><option value="">Please select</option><option>1–5 months</option><option>6–11 months</option><option>1 year to less than 2 years</option><option>2 years or more</option></select>
+              </div>
+              <div class="mb-3">
+                <fieldset><legend class="form-label fw-semibold">2. Have you ever had a paid job? <span class="text-danger">*</span></legend>
+                  <div class="vstack gap-2">
+                    <label class="form-check"><input class="form-check-input" type="radio" name="ever_worked" value="Yes" disabled> <span class="form-check-label">Yes</span></label>
+                    <label class="form-check"><input class="form-check-input" type="radio" name="ever_worked" value="No" disabled> <span class="form-check-label">No</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="mb-3">
+                <fieldset><legend class="form-label fw-semibold">3. Would you like to get a paid job? <span class="text-danger">*</span></legend>
+                  <div class="vstack gap-2">
+                    <label class="form-check"><input class="form-check-input" type="radio" name="wants_job" value="Yes" disabled> <span class="form-check-label">Yes</span></label>
+                    <label class="form-check"><input class="form-check-input" type="radio" name="wants_job" value="No" disabled> <span class="form-check-label">No</span></label>
+                    <label class="form-check"><input class="form-check-input" type="radio" name="wants_job" value="Not sure" disabled> <span class="form-check-label">Not sure</span></label>
+                  </div>
+                </fieldset>
+                <div id="jobBarrierWrap" class="mt-3" hidden>
+                  <label for="jobBarrier" class="form-label">What is the biggest factor making it difficult for you to take up a job? <span class="text-danger">*</span></label>
+                  <select id="jobBarrier" name="job_barrier" class="form-select" disabled>
+                    <option value="">Please select</option><option>I enjoy being a stay-at-home mother</option><option>Not enough time because of family or caring responsibilities</option><option>Limited availability of suitable childcare</option><option>The cost of childcare</option><option>Difficulty finding suitable or flexible work</option><option>Health or personal circumstances</option><option>Other reason</option>
+                  </select>
+                  <input id="jobBarrierOther" name="job_barrier_other" class="form-control mt-2" placeholder="Please describe the other reason" hidden disabled>
+                </div>
+              </div>
+            </div>
+            <div id="employmentIneligible" class="alert alert-warning mt-3" role="alert" hidden>Thank you for your interest. This study is intended for mothers who have previously had paid employment. If you have never had a paid job, you are not eligible to take part.</div>
+            <input class="form-control mt-2" name="employment_other" id="employmentOther" placeholder="Please specify" hidden disabled>
           </div></div>
         </div>
 
@@ -201,7 +242,7 @@
           <div class="d-flex gap-3"><span class="question-number">8</span><div class="flex-grow-1">
             <label for="childrenCount" class="form-label fw-semibold">How many children do you have? <span class="text-danger">*</span></label>
             <input type="number" min="0" max="30" id="childrenCount" name="children_count" class="form-control" style="max-width:180px" required>
-            <div id="childrenAgesWrap" class="mt-3" hidden><label for="childrenAges" class="form-label">What are their ages? Please list each child's age, separated by commas.</label><input id="childrenAges" name="children_ages" class="form-control" placeholder="e.g. 2, 5 and 8"></div>
+            <div id="childrenAgesWrap" class="mt-3" hidden><label class="form-label fw-semibold">What are their ages?</label><p class="hint">Please enter the age of each child in a separate box.</p><div id="childrenAgeInputs" class="row g-2"></div></div>
           </div></div>
         </div>
         <div class="question-block">
@@ -220,8 +261,24 @@
         </div>
         <div class="question-block">
           <div class="d-flex gap-3"><span class="question-number">10</span><div class="flex-grow-1">
-            <label for="area" class="form-label fw-semibold">What type of area do you currently live in? <span class="text-danger">*</span></label>
-            <select id="area" name="area" class="form-select" required><option value="">Please select</option><option>Urban</option><option>Suburban</option><option>Rural</option><option>Other / not sure</option></select>
+            <label for="city" class="form-label fw-semibold">In which city do you reside? <span class="text-danger">*</span></label>
+            <select id="city" name="city" class="form-select mb-3" required><option value="">Please select</option><option>Nicosia</option><option>Limassol</option><option>Larnaca</option><option>Paphos</option><option>Famagusta</option><option>Kyrenia</option><option>Other</option></select>
+            <label for="residentialArea" class="form-label fw-semibold">Is your neighbourhood mainly urban or rural? <span class="text-danger">*</span></label>
+            <select id="residentialArea" name="residential_area" class="form-select" required><option value="">Please select</option><option>Urban</option><option>Rural</option><option>Not sure</option></select>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="section-kicker mt-1">Health</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">Do you or any of your child(ren) have any chronic conditions or ongoing health issues?</legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, I do"> <span class="form-check-label">Yes, I do</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, one or more of my children do"> <span class="form-check-label">Yes, one or more of my children do</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, both me and my child(ren) do"> <span class="form-check-label">Yes, both me and my child(ren) do</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="No"> <span class="form-check-label">No</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
+              </div>
+            </fieldset>
+            <div id="chronicDetailsWrap" class="mt-3" hidden><label for="chronicDetails" class="form-label">If you wish, please briefly describe the condition(s) or ongoing health issue(s).</label><textarea id="chronicDetails" name="chronic_details" class="form-control" rows="2" disabled></textarea></div>
           </div></div>
         </div>
       </div>
@@ -337,7 +394,7 @@
         <div class="section-kicker mb-2">Section 7</div><h2 class="h4 mb-3">Help and care services</h2>
         <div class="question-block">
           <div class="d-flex gap-3"><span class="question-number">30</span><div class="flex-grow-1">
-            <div class="form-label fw-semibold">During the last four weeks, have you received any of the following types of help or care? <span class="text-danger">*</span></div>
+            <div class="form-label fw-semibold">During the last week, have you received any of the following types of help or care? <span class="text-danger">*</span></div>
             <p class="hint">Include both paid services (for example, a babysitter or professional carer) and unpaid help from family members, friends or others. For each type, indicate whether you received help, how many times, and whether you paid for it the last time.</p>
             <div class="matrix-row">
               <div class="fw-semibold mb-2">Childcare for children aged 0–17</div>
@@ -347,7 +404,7 @@
                 <label class="form-check"><input class="form-check-input" type="radio" name="childcare_received" value="No"> <span class="form-check-label">No</span></label>
               </div>
               <div class="row g-2 conditional-details" id="childcareDetails" hidden>
-                <div class="col-sm-6"><label class="form-label" for="childcare_times">How many times during the last four weeks?</label><input type="number" min="1" id="childcare_times" name="childcare_times" class="form-control" placeholder="Number of times" disabled></div>
+                <div class="col-sm-6"><label class="form-label" for="childcare_times">How many times during the last week?</label><input type="number" min="1" id="childcare_times" name="childcare_times" class="form-control" placeholder="Number of times" disabled></div>
                 <div class="col-sm-6"><label class="form-label" for="childcare_paid">Did you pay for it the last time?</label>
                   <select name="childcare_paid" id="childcare_paid" class="form-select" disabled><option value="">Please select</option><option>Yes</option><option>No</option><option>Not applicable</option></select></div>
               </div>
@@ -360,7 +417,7 @@
                 <label class="form-check"><input class="form-check-input" type="radio" name="adultcare_received" value="No"> <span class="form-check-label">No</span></label>
               </div>
               <div class="row g-2 conditional-details" id="adultcareDetails" hidden>
-                <div class="col-sm-6"><label class="form-label" for="adultcare_times">How many times during the last four weeks?</label><input type="number" min="1" id="adultcare_times" name="adultcare_times" class="form-control" placeholder="Number of times" disabled></div>
+                <div class="col-sm-6"><label class="form-label" for="adultcare_times">How many times during the last week?</label><input type="number" min="1" id="adultcare_times" name="adultcare_times" class="form-control" placeholder="Number of times" disabled></div>
                 <div class="col-sm-6"><label class="form-label" for="adultcare_paid">Did you pay for it the last time?</label>
                   <select name="adultcare_paid" id="adultcare_paid" class="form-select" disabled><option value="">Please select</option><option>Yes</option><option>No</option><option>Not applicable</option></select></div>
               </div>
@@ -446,7 +503,8 @@
     <div id="submitMessage" class="alert alert-success mt-4" role="status" hidden>
       <h2 class="h5">Questionnaire completed</h2>
       <p class="mb-2">Thank you for completing the MUMTIME questionnaire.</p>
-      <p class="mb-0">This is a prototype. Your answers have not been submitted or saved. In the live platform, your responses will be securely submitted to the research team and linked to your participant ID.</p>
+      <p class="mb-3">This is a prototype. Your answers have not been submitted or saved. In the live platform, your responses will be securely submitted to the research team and linked to your participant ID.</p>
+      <a href="diary1.html" class="btn btn-mumtime">Continue to Time Diary 1</a>
     </div>
   </section>
 </main>
@@ -470,6 +528,7 @@
     event.preventDefault();
     if (idInput.value.trim().toUpperCase() === DEMO_ID) {
       idGate.hidden = true;
+      document.getElementById("eligibilityReminder").hidden = true;
       survey.hidden = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
@@ -544,28 +603,79 @@
     const active = document.querySelector('input[name="gender"]:checked')?.value === "Self-describe";
     genderSelf.disabled = !active; if (!active) genderSelf.value = "";
   }));
+  document.getElementById("nationality").addEventListener("change", e => {
+    const field = document.getElementById("nationalityOther");
+    const active = e.target.value === "Other";
+    field.hidden = !active; field.disabled = !active; field.required = active;
+    if (!active) field.value = "";
+  });
   document.getElementById("education").addEventListener("change", e => {
     const el = document.getElementById("educationOther"); el.hidden = e.target.value !== "Other"; el.disabled = el.hidden; if (el.hidden) el.value = "";
   });
-  document.querySelectorAll('input[name="employment"]').forEach(el => el.addEventListener("change", () => {
+  function updateUnemployedDetails() {
     const value = document.querySelector('input[name="employment"]:checked')?.value;
+    const isUnemployed = value === "Unemployed";
+    const details = document.getElementById("unemployedDetails");
+    details.hidden = !isUnemployed;
+    details.querySelectorAll("input, select").forEach(field => {
+      field.disabled = !isUnemployed;
+      field.required = isUnemployed && (field.id === "unemployedDuration" || field.name === "ever_worked" || field.name === "wants_job");
+      if (!isUnemployed) { if (field.type === "radio") field.checked = false; else field.value = ""; }
+    });
+    document.getElementById("employmentIneligible").hidden = true;
     const needsHours = ["Employed full-time","Employed part-time","Self-employed"].includes(value);
     document.getElementById("workHoursWrap").hidden = !needsHours;
     document.getElementById("workHours").required = needsHours;
+    document.getElementById("workHours").disabled = !needsHours;
     document.getElementById("employmentOther").hidden = value !== "Other";
+    document.getElementById("employmentOther").disabled = value !== "Other";
     if (!needsHours) document.getElementById("workHours").value = "";
     if (value !== "Other") document.getElementById("employmentOther").value = "";
+  }
+  document.querySelectorAll('input[name="employment"]').forEach(el => el.addEventListener("change", updateUnemployedDetails));
+  document.querySelectorAll('input[name="ever_worked"]').forEach(el => el.addEventListener("change", () => {
+    const neverWorked = document.querySelector('input[name="ever_worked"]:checked')?.value === "No";
+    document.getElementById("employmentIneligible").hidden = !neverWorked;
+    document.querySelectorAll('input[name="wants_job"]').forEach(field => { field.disabled = neverWorked; field.required = !neverWorked; if (neverWorked) field.checked = false; });
+    const barrier = document.getElementById("jobBarrier"); barrier.disabled = true; barrier.required = false; barrier.value = "";
+    document.getElementById("jobBarrierWrap").hidden = true;
   }));
+  document.querySelectorAll('input[name="wants_job"]').forEach(el => el.addEventListener("change", () => {
+    const wants = document.querySelector('input[name="wants_job"]:checked')?.value === "Yes";
+    const wrap = document.getElementById("jobBarrierWrap");
+    const select = document.getElementById("jobBarrier");
+    wrap.hidden = !wants; select.disabled = !wants; select.required = wants;
+    if (!wants) { select.value = ""; document.getElementById("jobBarrierOther").value = ""; document.getElementById("jobBarrierOther").hidden = true; document.getElementById("jobBarrierOther").disabled = true; }
+  }));
+  document.getElementById("jobBarrier").addEventListener("change", e => {
+    const field = document.getElementById("jobBarrierOther");
+    const active = e.target.value === "Other reason";
+    field.hidden = !active; field.disabled = !active; field.required = active;
+    if (!active) field.value = "";
+  });
   document.querySelectorAll('input[name="social_class"]').forEach(el => el.addEventListener("change", () => {
     const active = document.querySelector('input[name="social_class"]:checked')?.value === "Other / self-describe";
     const field = document.getElementById("socialClassOther"); field.disabled = !active; if (!active) field.value = "";
   }));
   document.getElementById("childrenCount").addEventListener("input", e => {
-    const show = Number(e.target.value) > 0;
-    document.getElementById("childrenAgesWrap").hidden = !show;
-    document.getElementById("childrenAges").required = show;
-    if (!show) document.getElementById("childrenAges").value = "";
+    const count = Math.max(0, Math.min(30, Number(e.target.value) || 0));
+    const wrap = document.getElementById("childrenAgesWrap");
+    const container = document.getElementById("childrenAgeInputs");
+    wrap.hidden = count === 0;
+    const previous = [...container.querySelectorAll("input")].map(input => input.value);
+    container.innerHTML = Array.from({length: count}, (_, i) => `
+      <div class="col-6 col-sm-4"><label class="form-label" for="childAge${i+1}">Child ${i+1}</label>
+      <div class="input-group"><input type="number" min="0" max="110" step="0.5" id="childAge${i+1}" name="children_ages[]" class="form-control child-age-input" placeholder="Age" required><span class="input-group-text">years</span></div></div>`).join("");
+    container.querySelectorAll("input").forEach((input, i) => { input.value = previous[i] || ""; });
   });
+  document.querySelectorAll('input[name="chronic_conditions"]').forEach(el => el.addEventListener("change", () => {
+    const answer = document.querySelector('input[name="chronic_conditions"]:checked')?.value || "";
+    const show = answer.startsWith("Yes");
+    const wrap = document.getElementById("chronicDetailsWrap");
+    const field = document.getElementById("chronicDetails");
+    wrap.hidden = !show; field.disabled = !show;
+    if (!show) field.value = "";
+  }));
   document.querySelectorAll('input[name="family_structure"]').forEach(el => el.addEventListener("change", () => {
     const active = document.querySelector('input[name="family_structure"]:checked')?.value === "Other";
     const field = document.getElementById("familyStructureOther"); field.disabled = !active; if (!active) field.value = "";
@@ -630,7 +740,14 @@
     return valid;
   }
   nextBtn.addEventListener("click", () => {
-    if (validateCurrent()) showSection(Math.min(current + 1, panels.length - 1));
+    if (!validateCurrent()) return;
+    const neverWorked = document.querySelector('input[name="employment"]:checked')?.value === "Unemployed" && document.querySelector('input[name="ever_worked"]:checked')?.value === "No";
+    if (neverWorked) {
+      document.getElementById("employmentIneligible").hidden = false;
+      document.getElementById("employmentIneligible").scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    showSection(Math.min(current + 1, panels.length - 1));
   });
   backBtn.addEventListener("click", () => showSection(Math.max(current - 1, 0)));
 
