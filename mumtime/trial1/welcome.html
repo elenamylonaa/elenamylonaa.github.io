@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    /* Welcome page layout */
     .welcome-intro {
       max-width: 760px;
       margin: 0 auto;
@@ -17,7 +17,7 @@
     }
 
     .welcome-intro h2 {
-      color: var(--navy);
+      color: var(--mumtime-navy);
       font-weight: 700;
       margin-bottom: 1rem;
     }
@@ -27,7 +27,12 @@
       color: #444;
     }
 
-    /* Three participation boxes */
+    /* Hide the eyebrow on this page */
+    .mumtime-page-heading .mumtime-eyebrow {
+      display: none !important;
+    }
+
+    /* Participation cards */
     .participation-steps {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -51,8 +56,8 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: var(--sage);
-      color: var(--navy);
+      background: var(--mumtime-sage);
+      color: var(--mumtime-navy);
       font-weight: 700;
       font-size: 1.1rem;
       margin: 0 auto 15px;
@@ -60,7 +65,7 @@
 
     .participation-step h3 {
       font-size: 1.08rem;
-      color: var(--navy);
+      color: var(--mumtime-navy);
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -72,9 +77,9 @@
       margin: 0;
     }
 
-    /* Voucher announcement */
+    /* Prize draw announcement */
     .voucher-notice {
-      background: var(--cream);
+      background: var(--mumtime-cream);
       border-radius: 18px;
       padding: 25px 20px;
       margin: 30px 0;
@@ -82,7 +87,7 @@
     }
 
     .voucher-notice h3 {
-      color: var(--navy);
+      color: var(--mumtime-navy);
       font-size: 1.2rem;
       font-weight: 700;
       margin-bottom: 12px;
@@ -91,7 +96,7 @@
     .voucher-amount {
       font-size: 1.8rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--mumtime-navy);
       margin-bottom: 10px;
     }
 
@@ -106,14 +111,14 @@
       margin-top: 30px;
     }
 
-    /* Header refinements */
-    .mumtime-page-heading .mumtime-eyebrow {
-      display: none;
-    }
-
+    /* Responsive layout */
     @media (max-width: 700px) {
       .participation-steps {
         grid-template-columns: 1fr;
+      }
+
+      .voucher-amount {
+        font-size: 1.5rem;
       }
     }
   </style>
@@ -141,6 +146,7 @@
 
   <!-- Main content -->
   <main class="mumtime-main">
+
     <section class="mumtime-card">
 
       <div class="welcome-intro">
@@ -165,7 +171,7 @@
         </p>
       </div>
 
-      <!-- Participation information boxes -->
+      <!-- Participation information -->
       <div class="participation-steps">
 
         <div class="participation-step">
@@ -197,6 +203,7 @@
 
       <!-- Prize draw -->
       <div class="voucher-notice">
+
         <h3>A little thank-you for your time!</h3>
 
         <div class="voucher-amount">25 × €50 vouchers</div>
@@ -216,16 +223,21 @@
         <p class="mumtime-muted">
           Find out more about the prize draw on the next page.
         </p>
+
       </div>
 
       <div class="welcome-intro">
+
         <p>
           Your participation will help build a better understanding of
           mothers' time use and experiences in Cyprus, contributing
           valuable evidence to research and policy.
         </p>
 
-        <p>Thank you for considering being part of this study.</p>
+        <p>
+          Thank you for considering being part of this study.
+        </p>
+
       </div>
 
       <div class="welcome-actions">
@@ -235,6 +247,7 @@
       </div>
 
     </section>
+
   </main>
 
   <!-- Footer -->
