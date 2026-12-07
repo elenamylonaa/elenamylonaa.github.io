@@ -7,130 +7,125 @@
 
     <title>Welcome | MUMTIME</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
 
+    <!-- MUMTIME shared stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Small adjustments specific to the welcome page -->
     <style>
-        body {
-            background-color: #f7f6f2;
-            font-family: Arial, sans-serif;
-            color: #333333;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        /* Blend the white JPG background into the white header */
+        .mumtime-brand img {
+            mix-blend-mode: multiply;
         }
 
-        .page-header {
-            padding: 28px 0;
+        .welcome-intro {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
         }
 
-        /* EU and University of Cyprus logos */
-        .logo {
-            max-height: 65px;
-            max-width: 180px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
+        .welcome-intro .intro-text {
+            font-size: 1.08rem;
+            line-height: 1.85;
+            color: var(--mumtime-muted);
         }
 
-        /* Larger MUMTIME logo */
-        .mumtime-logo {
-            max-height: 105px;
-            max-width: 300px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
+        .welcome-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 32px 0;
         }
 
-        .welcome-section {
-            flex: 1;
-            display: flex;
+        .welcome-step {
+            padding: 22px 16px;
+            border-radius: 17px;
+            text-align: center;
+        }
+
+        .welcome-step:nth-child(1) {
+            background: var(--mumtime-sage);
+        }
+
+        .welcome-step:nth-child(2) {
+            background: var(--mumtime-blue);
+        }
+
+        .welcome-step:nth-child(3) {
+            background: var(--mumtime-cream);
+        }
+
+        .welcome-step .step-number {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 45px 15px;
+            width: 34px;
+            height: 34px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.75);
+            color: var(--mumtime-navy);
+            font-weight: 700;
         }
 
-        .welcome-card {
-            background-color: #ffffff;
-            border-radius: 18px;
-            padding: 55px 45px;
-            max-width: 760px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-        }
-
-        .welcome-card h1 {
-            font-size: 2.2rem;
-            font-weight: 600;
-            margin-bottom: 22px;
-            color: #343a40;
-        }
-
-        .welcome-card p {
+        .welcome-step h3 {
+            color: var(--mumtime-navy);
             font-size: 1.05rem;
-            line-height: 1.8;
-            color: #626262;
-            margin-bottom: 18px;
+            font-weight: 700;
+            margin-bottom: 7px;
         }
 
-        .start-button {
-            background-color: #343a40;
-            color: #ffffff;
-            border: none;
-            border-radius: 30px;
-            padding: 13px 38px;
-            font-size: 1rem;
-            margin-top: 18px;
-            transition: background-color 0.2s ease;
+        .welcome-step p {
+            color: var(--mumtime-text);
+            font-size: .9rem;
+            line-height: 1.55;
+            margin: 0;
         }
 
-        .start-button:hover {
-            background-color: #555d65;
-            color: #ffffff;
+        .eligibility-note {
+            padding: 15px 18px;
+            margin: 24px auto;
+            max-width: 680px;
+            border-left: 4px solid var(--mumtime-sage-dark);
+            background: #f7f8f4;
+            border-radius: 8px;
+            color: var(--mumtime-text);
+            text-align: left;
+            font-size: .95rem;
         }
 
-        .page-footer {
-            padding: 25px 15px;
+        .welcome-actions {
+            margin-top: 30px;
             text-align: center;
-            color: #777777;
-            font-size: 0.82rem;
-            line-height: 1.7;
         }
 
-        /* Mobile adjustments */
-        @media (max-width: 576px) {
-            .page-header {
-                padding: 20px 0;
+        .welcome-actions p {
+            margin-bottom: 14px;
+            color: var(--mumtime-muted);
+        }
+
+        @media(max-width: 600px) {
+            .welcome-steps {
+                grid-template-columns: 1fr;
+                gap: 11px;
+                margin: 24px 0;
             }
 
-            .logo {
-                max-height: 45px;
-                max-width: 115px;
+            .welcome-step {
+                padding: 17px;
             }
 
-            .mumtime-logo {
-                max-height: 75px;
-                max-width: 200px;
+            .welcome-intro .intro-text {
+                font-size: 1rem;
             }
 
-            .welcome-card {
-                padding: 38px 23px;
-            }
-
-            .welcome-card h1 {
-                font-size: 1.8rem;
-            }
-
-            .welcome-card p {
-                font-size: 0.98rem;
-            }
-
-            .page-footer {
-                font-size: 0.75rem;
+            .mumtime-brand img {
+                mix-blend-mode: multiply;
             }
         }
     </style>
@@ -138,83 +133,182 @@
 
 <body>
 
-    <!-- Header: MUMTIME and institutional logos -->
-    <header class="page-header">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <!-- Shared MUMTIME header -->
+    <div class="container">
 
+        <header class="mumtime-header accent-sage">
+
+            <div class="mumtime-brand">
                 <img
                     src="mumtime-logo.jpg"
                     alt="MUMTIME project logo"
-                    class="mumtime-logo"
+                >
+            </div>
+
+            <div class="mumtime-page-heading">
+                <h1>Welcome to MUMTIME</h1>
+                <span class="step-label">Your time matters.</span>
+            </div>
+
+            <div class="mumtime-institutional-logos">
+                <img
+                    src="EU-logo.png"
+                    alt="Funded by the European Union"
+                    class="eu-logo"
                 >
 
-                <div class="d-flex align-items-center gap-3">
-                    <img
-                        src="EU-logo.png"
-                        alt="European Union logo"
-                        class="logo"
-                    >
+                <img
+                    src="UCY-eng-logo.png"
+                    alt="University of Cyprus"
+                    class="ucy-logo"
+                >
+            </div>
 
-                    <img
-                        src="UCY-eng-logo.png"
-                        alt="University of Cyprus logo"
-                        class="logo"
-                    >
+            <!-- Nine-step participant journey -->
+            <ol class="mumtime-progress"
+                aria-label="Study progress: welcome, step 1 of 9">
+
+                <li class="is-current" aria-current="step">
+                    <span class="progress-dot"></span>
+                </li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+                <li><span class="progress-dot"></span></li>
+
+            </ol>
+
+        </header>
+
+    </div>
+
+
+    <!-- Main welcome content -->
+    <main class="mumtime-main">
+
+        <section class="mumtime-card">
+
+            <div class="welcome-intro">
+
+                <div class="mumtime-eyebrow">
+                    Motherhood, time and everyday life
+                </div>
+
+                <h2 class="mumtime-section-title">
+                    Welcome to MUMTIME
+                </h2>
+
+                <p class="intro-text">
+                    Thank you for considering taking part in the
+                    MUMTIME research project.
+                </p>
+
+                <p class="intro-text">
+                    We are interested in understanding how mothers
+                    organise their time across different aspects of
+                    everyday life, including paid work, family
+                    responsibilities, care and leisure.
+                </p>
+
+                <p class="intro-text">
+                    By sharing your everyday experiences, you will
+                    help us better understand how mothers experience
+                    and use their time, contributing to research on
+                    time use and gender inequality in Cyprus.
+                </p>
+
+            </div>
+
+
+            <!-- What participation involves -->
+            <div class="mt-4">
+
+                <h2 class="mumtime-section-title text-center">
+                    What will taking part involve?
+                </h2>
+
+                <p class="text-center mumtime-muted mb-3">
+                    Your participation includes three main steps:
+                </p>
+
+                <div class="welcome-steps">
+
+                    <div class="welcome-step">
+                        <span class="step-number">1</span>
+                        <h3>About you</h3>
+                        <p>
+                            Complete a short questionnaire
+                            about yourself and your household.
+                        </p>
+                    </div>
+
+                    <div class="welcome-step">
+                        <span class="step-number">2</span>
+                        <h3>Your weekday</h3>
+                        <p>
+                            Record how you spent a complete
+                            24-hour weekday.
+                        </p>
+                    </div>
+
+                    <div class="welcome-step">
+                        <span class="step-number">3</span>
+                        <h3>Your weekend</h3>
+                        <p>
+                            Return to record a second 24-hour
+                            diary for a weekend day.
+                        </p>
+                    </div>
+
                 </div>
 
             </div>
-        </div>
-    </header>
 
 
-    <!-- Main welcome section -->
-    <main class="welcome-section">
-        <div class="welcome-card">
+            <!-- Eligibility -->
+            <div class="eligibility-note">
+                <strong>Who can take part?</strong><br>
+                This study is for mothers living in Cyprus
+                who have at least one child aged 10 or under.
+            </div>
 
-            <h1>Welcome to MUMTIME</h1>
 
-            <p>
-                Thank you for taking part in the MUMTIME research project.
-                We are interested in understanding how mothers organise
-                their time across different aspects of everyday life,
-                including paid work, family responsibilities, care and leisure.
-            </p>
+            <!-- Continue -->
+            <div class="welcome-actions">
 
-            <p>
-                This study is for women who have at least one child aged 10 or younger. As part of this study, you will be asked to complete
-                two 24-hour time diaries: one for a weekday and one
-                for a weekend day.
-            </p>
+                <p>
+                    Ready to begin? The next step is to read
+                    the study information and consent form.
+                </p>
 
-            <p>
-                Your participation will help us better understand
-                mothers' everyday experiences of time and contribute
-                to research on time use and gender inequality in Cyprus.
-            </p>
+                <a href="consent.html" class="btn-mumtime">
+                    Get started <span aria-hidden="true">→</span>
+                </a>
 
-            <a href="consent.html" class="btn start-button">
-                Get started
-            </a>
+            </div>
 
-        </div>
+        </section>
+
     </main>
 
 
-    <!-- Footer: Funding acknowledgement -->
-    <footer class="page-footer">
-        <div class="container">
-            <p class="mb-0">
-                Funded under:
-                <strong>Marie Skłodowska-Curie Actions (MSCA)</strong>
-                | Project: <strong>MUMTIME</strong>
-                | Grant agreement ID: <strong>101271573</strong>
-            </p>
-        </div>
+    <!-- Funding acknowledgement -->
+    <footer class="mumtime-footer">
+
+        <p class="mb-0">
+            Funded under:
+            <strong>Marie Skłodowska-Curie Actions (MSCA)</strong>
+            | Project: <strong>MUMTIME</strong>
+            | Grant agreement ID: <strong>101271573</strong>
+        </p>
+
     </footer>
 
 
-    <!-- Bootstrap JavaScript -->
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
     </script>
