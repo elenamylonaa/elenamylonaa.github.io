@@ -11,14 +11,14 @@ aside{background:var(--navy);color:white;position:relative;display:flex;flex-dir
 .brand-art{position:relative;isolation:isolate;min-height:178px;padding:22px 15px 18px;margin:0 0 20px;border-radius:20px;background:linear-gradient(145deg,#e9eee7,#cbd9ce);color:var(--navy);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .brand-art:before{content:"";position:absolute;width:220px;height:150px;right:-72px;top:-60px;background:#a6bba9;border-radius:48% 52% 64% 36%;transform:rotate(-25deg);z-index:-1}
 .brand-art:after{content:"";position:absolute;width:190px;height:90px;right:-50px;bottom:-45px;background:#f9f5e9;border-radius:60% 40% 0 0;transform:rotate(-18deg);z-index:-1}
-.brand-art img{width:128px;height:76px;object-fit:contain;object-position:left center;margin-bottom:8px}.brand-art strong{font-size:12px;letter-spacing:1.8px;text-transform:uppercase}.brand-art small{font-size:10px;color:#52666b;letter-spacing:.5px}
+.brand-art img{width:155px;height:90px;object-fit:contain;object-position:left center;margin-bottom:5px}.brand-art strong{font-size:12px;letter-spacing:1.8px;text-transform:uppercase}
 .nav-label{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:#b9c9cc;padding:8px 11px 5px}
 .nav{width:100%;border:0;background:transparent;color:#dce5e8;padding:11px 12px;border-radius:9px;text-align:left;cursor:pointer;margin:2px 0;font-size:12px;transition:.15s}
 .nav:hover,.nav.active{background:#ffffff20;color:white}.nav.active{box-shadow:inset 3px 0 #b8cdbd}
 .side-foot{margin-top:auto;padding:17px 10px 0;border-top:1px solid #ffffff30;color:#c5d0d4;font-size:10px;line-height:1.7}
 main{min-width:0;padding:27px clamp(15px,3vw,42px);max-width:1700px;width:100%;margin:0 auto}
 .dashboard-title{font-size:clamp(28px,4vw,43px);font-weight:800;letter-spacing:1.6px;color:var(--navy);line-height:1.08;margin:3px 0 24px}
-.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin:5px 0 19px}.eyebrow{font-size:10px;letter-spacing:2px;color:#617d6e;font-weight:bold;text-transform:uppercase;margin-bottom:7px}h1{font-size:29px;color:var(--navy);margin:0 0 6px;font-weight:700;line-height:1.2}.sub{color:var(--muted);margin:0;line-height:1.5}.tag{background:var(--redbg);border:1px solid #efb5af;color:var(--red);padding:8px 11px;border-radius:7px;font-size:10px;font-weight:700;white-space:nowrap}
+.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin:5px 0 19px}h1{font-size:29px;color:var(--navy);margin:0 0 6px;font-weight:700;line-height:1.2}.sub{color:var(--muted);margin:0;line-height:1.5}.tag{background:var(--redbg);border:1px solid #efb5af;color:var(--red);padding:8px 11px;border-radius:7px;font-size:10px;font-weight:700;white-space:nowrap}
 .prototype{background:var(--redbg);border:1px solid #efb5af;color:#9e2119;border-radius:10px;padding:12px 15px;margin:0 0 18px;font-size:11px;line-height:1.55}.prototype b{letter-spacing:.35px}
 .page{display:none}.page.active{display:block}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.two{grid-template-columns:1.1fr .9fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 8px 25px #20364b0a;min-width:0}
 .label{color:var(--muted);font-size:11px}.num{font-size:29px;font-weight:700;color:var(--navy);margin:8px 0 3px}.hint{font-size:10px;color:var(--muted)}h2{font-size:21px;color:var(--navy);margin:0 0 6px}h3{font-size:15px;color:var(--navy);margin:0 0 5px}.desc{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.55}.metric{font-size:23px;color:var(--navy);font-weight:700;margin:5px 0}
@@ -44,7 +44,7 @@ details.participant{background:white;border:1px solid var(--line);border-radius:
 <aside>
   <div class="brand-art">
     <img src="mumtime-logo-transparent.png" alt="MUMTIME logo">
-    <div><strong>Research workspace</strong><small>Motherhood, Time &amp; Inequality</small></div>
+    <div><strong>MUMTIME</strong></div>
   </div>
   <div class="nav-label">Study management</div>
   <div class="navs">
@@ -61,7 +61,7 @@ details.participant{background:white;border:1px solid var(--line);border-radius:
 </aside>
 <main>
   <div class="dashboard-title">RESEARCHER DASHBOARD</div>
-  <div class="head"><div><div class="eyebrow">MUMTIME · Research workspace</div><h1 id="title">Study overview</h1><p class="sub" id="subtitle">Recruitment, participant progress and descriptive research results.</p></div><span class="tag">PROTOTYPE · TESTING VERSION</span></div>
+  <div class="head"><div><h1 id="title">Study overview</h1><p class="sub" id="subtitle">Recruitment, participant progress and descriptive research results.</p></div><span class="tag">PROTOTYPE · TESTING VERSION</span></div>
   <div class="prototype"><b>PROTOTYPE NOTE — TESTING ONLY.</b> This is a developer-facing prototype populated with fictional demonstration records so the intended dashboard can be explored. All names, IDs, dates and figures are illustrative only. Uploading research files replaces the demonstration dataset in this browser session. No participant data are transmitted or saved by this page.</div>
 
   <section class="page active" id="overview">
