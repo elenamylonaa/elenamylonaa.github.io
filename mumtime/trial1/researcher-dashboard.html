@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Researcher Dashboard | MUMTIME</title>
+<style>
+:root{--navy:#20364b;--sage:#8fa89a;--cream:#f7f5ef;--paper:#fffefa;--ink:#293846;--muted:#71808b;--line:#e7e8e2}
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:var(--ink);font:14px Arial,sans-serif}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:13px}.brand img{width:58px;height:58px;object-fit:contain}.brand strong{font:24px Georgia;color:var(--navy)}.brand small{display:block;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-size:10px;margin-top:5px}
+.logos{display:flex;gap:20px;align-items:center}.logos img{max-width:70px;max-height:43px;object-fit:contain}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 89px)}aside{background:var(--navy);padding:25px 14px;color:white}
+.nav{width:100%;border:0;background:none;color:#dce5e8;padding:13px;border-radius:9px;text-align:left;cursor:pointer;margin:3px 0}.nav.active,.nav:hover{background:#ffffff20;color:white}
+aside p{font-size:11px;color:#c5d0d4;line-height:1.6;margin:35px 10px 0;border-top:1px solid #ffffff30;padding-top:16px}
+main{padding:32px clamp(15px,3vw,42px);max-width:1500px;width:100%;margin:auto}
+.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:23px}.eyebrow{font-size:10px;letter-spacing:2px;color:#617d6e;font-weight:bold;text-transform:uppercase;margin-bottom:8px}
+h1{font:32px Georgia;color:var(--navy);margin:0 0 7px}.sub{color:var(--muted);margin:0;line-height:1.5}.tag{background:#fbf5e9;border:1px solid #e8d7b6;color:#866a39;padding:8px 11px;border-radius:20px;font-size:10px;white-space:nowrap}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:17px}.two{grid-template-columns:1.1fr .9fr}.three{grid-template-columns:repeat(3,1fr)}.exports{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:0 9px 28px #20364b0b}
+.label{color:var(--muted);font-size:12px}.num{font:32px Georgia;color:var(--navy);margin:12px 0 4px}.hint{font-size:11px;color:var(--muted)}
+h2{font:24px Georgia;color:var(--navy);margin:0 0 7px}h3{font:19px Georgia;color:var(--navy);margin:0 0 6px}.desc{font-size:12px;color:var(--muted);margin:0 0 17px;line-height:1.5}
+.bar{margin:16px 0}.barline{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.track{height:8px;background:#edf0eb;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--sage);border-radius:10px}
+.feed{font-size:12px;line-height:1.5;padding:10px 0;border-bottom:1px solid var(--line)}.feed:last-child{border:0}.feed small{display:block;color:var(--muted);margin-top:3px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.control{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:white;font-size:12px}.search{flex:1;min-width:190px}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{background:#f8f8f4;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px}tr:last-child td{border:0}.pid{font-weight:bold;color:var(--navy)}
+.status{font-size:10px;padding:5px 8px;border-radius:20px;background:#e8f1e9;color:#55755e}.review{background:#fbf1dd;color:#96763b}.pending{background:#f4e9e7;color:#9b665f}
+.btn{border:1px solid #dfe5df;background:white;border-radius:7px;padding:7px 10px;color:var(--navy);font-size:11px;cursor:pointer}.primary{background:var(--navy);color:white;border:0;padding:10px 13px;border-radius:8px;cursor:pointer;font-size:11px;white-space:nowrap}
+.note{background:#f0f4ef;border:1px solid #e0e9df;border-radius:11px;padding:14px 16px;margin-top:15px;font-size:12px;line-height:1.6;color:#5d7164}
+.issue{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.issue:last-child{border:0}.issue small{display:block;color:var(--muted);margin-top:4px}
+.file{display:flex;align-items:center;gap:12px}.fileinfo{flex:1}.fileinfo b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.fileinfo small{color:var(--muted);font-size:11px;line-height:1.5}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:15px;color:#89949a;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px;gap:4px}aside p{display:none}.nav{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:580px){header{padding:10px 13px}.brand img{width:45px;height:45px}.brand strong{font-size:20px}.logos{gap:8px}.logos img{max-width:42px;max-height:32px}.stats,.three,.exports{grid-template-columns:1fr}.head{display:block}.tag{display:inline-block;margin-top:12px}main{padding:23px 13px}h1{font-size:28px}}
+</style></head>
+<body>
+<header><div class="brand"><img src="mumtime-logo-transparent.png" alt="MUMTIME"><div><strong>MUMTIME</strong><small>Researcher dashboard</small></div></div><div class="logos"><img src="EU-logo.png" alt="European Union"><img src="UCY-eng-logo.png" alt="University of Cyprus"></div></header>
+<div class="layout"><aside>
+<button class="nav active" data-page="overview">⌂ &nbsp; Overview</button><button class="nav" data-page="participants">♙ &nbsp; Participants</button><button class="nav" data-page="quality">✓ &nbsp; Data quality</button><button class="nav" data-page="exports">⇩ &nbsp; CSV exports</button><button class="nav" data-page="interviews">♡ &nbsp; Interview interest</button>
+<p>MUMTIME<br>Marie Skłodowska-Curie Actions<br>Grant Agreement No. 101271573<br><br>Prototype interface · Illustrative data only</p>
+</aside><main>
+<div class="head"><div><div class="eyebrow">MUMTIME · Research workspace</div><h1 id="title">Study overview</h1><p class="sub" id="subtitle">A snapshot of participant recruitment and study completion.</p></div><span class="tag">DEVELOPER PROTOTYPE · SAMPLE DATA</span></div>
+
+<section class="page active" id="overview">
+<div class="grid stats">
+<div class="card"><div class="label">Total participants</div><div class="num">250</div><div class="hint">Illustrative recruitment target</div></div>
+<div class="card"><div class="label">Questionnaire completed</div><div class="num">186</div><div class="hint">74% of target</div></div>
+<div class="card"><div class="label">Weekday diary completed</div><div class="num">154</div><div class="hint">62% of target</div></div>
+<div class="card"><div class="label">Study completed</div><div class="num">128</div><div class="hint">51% of target</div></div>
+</div>
+<div class="grid two">
+<div class="card"><h3>Study completion</h3><p class="desc">Progress across the main stages of participation.</p>
+<div class="bar"><div class="barline"><span>Baseline questionnaire</span><b>186 / 250 · 74%</b></div><div class="track"><div class="fill" style="width:74%"></div></div></div>
+<div class="bar"><div class="barline"><span>Weekday diary</span><b>154 / 250 · 62%</b></div><div class="track"><div class="fill" style="width:62%"></div></div></div>
+<div class="bar"><div class="barline"><span>Weekday follow-up</span><b>148 / 250 · 59%</b></div><div class="track"><div class="fill" style="width:59%"></div></div></div>
+<div class="bar"><div class="barline"><span>Weekend diary</span><b>136 / 250 · 54%</b></div><div class="track"><div class="fill" style="width:54%"></div></div></div>
+<div class="bar"><div class="barline"><span>Weekend follow-up / study complete</span><b>128 / 250 · 51%</b></div><div class="track"><div class="fill" style="width:51%"></div></div></div></div>
+<div class="card"><h3>Recent activity</h3><p class="desc">Illustrative activity feed.</p>
+<div class="feed"><b>MUM-0186</b> completed the baseline questionnaire.<small>Today · 10:42</small></div><div class="feed"><b>MUM-0184</b> submitted the weekend diary.<small>Today · 09:18</small></div><div class="feed"><b>MUM-0182</b> has an incomplete diary record flagged for review.<small>Yesterday · 16:05</small></div><div class="feed"><b>MUM-0179</b> indicated interest in an interview.<small>Yesterday · 14:31</small></div></div>
+</div><div class="note"><b>Prototype note:</b> All figures, dates, participant IDs and activity entries are fictional examples. The live dashboard should calculate these indicators from the study database.</div>
+</section>
+
+<section class="page" id="participants"><h2>Participant management</h2><p class="sub">Search participants and review their study progress.</p>
+<div class="toolbar"><input id="q" class="control search" placeholder="Search by participant ID…"><select id="statusFilter" class="control"><option value="all">All statuses</option><option>Complete</option><option>In progress</option><option>Pending</option></select></div>
+<div class="tablebox"><table id="ptable"><thead><tr><th>Participant ID</th><th>Questionnaire</th><th>Weekday diary</th><th>Weekend diary</th><th>Overall status</th><th>Last activity</th><th>Record</th></tr></thead><tbody>
+<tr><td class="pid">MUM-0186</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Today, 10:42</td><td><button class="btn" onclick="record('MUM-0186')">View</button></td></tr>
+<tr><td class="pid">MUM-0185</td><td>Complete</td><td>Complete</td><td>In progress</td><td>In progress</td><td>Today, 09:54</td><td><button class="btn" onclick="record('MUM-0185')">View</button></td></tr>
+<tr><td class="pid">MUM-0184</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Today, 09:18</td><td><button class="btn" onclick="record('MUM-0184')">View</button></td></tr>
+<tr><td class="pid">MUM-0183</td><td>Complete</td><td>Pending</td><td>Pending</td><td>In progress</td><td>Yesterday, 17:20</td><td><button class="btn" onclick="record('MUM-0183')">View</button></td></tr>
+<tr><td class="pid">MUM-0182</td><td>Complete</td><td>Review</td><td>Pending</td><td>In progress</td><td>Yesterday, 16:05</td><td><button class="btn" onclick="record('MUM-0182')">View</button></td></tr>
+<tr><td class="pid">MUM-0181</td><td>Pending</td><td>Pending</td><td>Pending</td><td>Pending</td><td>—</td><td><button class="btn" onclick="record('MUM-0181')">View</button></td></tr>
+<tr><td class="pid">MUM-0180</td><td>Complete</td><td>Complete</td><td>In progress</td><td>In progress</td><td>Yesterday, 15:11</td><td><button class="btn" onclick="record('MUM-0180')">View</button></td></tr>
+<tr><td class="pid">MUM-0179</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Yesterday, 14:31</td><td><button class="btn" onclick="record('MUM-0179')">View</button></td></tr>
+</tbody></table></div>
+<div class="note">A participant record should bring together the questionnaire, weekday diary, weekday follow-up, weekend diary and weekend follow-up under the same unique <b>participant_id</b>. Access to identifiable information should be appropriately restricted.</div>
+</section>
+
+<section class="page" id="quality"><h2>Data quality</h2><p class="sub">Potential issues that may need researcher review.</p>
+<div class="grid three" style="margin:17px 0"><div class="card"><div class="label">Records flagged for review</div><div class="num">12</div><div class="hint">Illustrative total across diary records</div></div><div class="card"><div class="label">Incomplete diary coverage</div><div class="num">7</div><div class="hint">Diary does not cover the full day</div></div><div class="card"><div class="label">Missing follow-up responses</div><div class="num">5</div><div class="hint">One or more follow-ups not submitted</div></div></div>
+<div class="card"><h3>Items requiring attention</h3><p class="desc">Example flags. A flag should prompt review, not automatic exclusion or deletion.</p>
+<div class="issue"><div><b>MUM-0182 · Weekday diary</b><small>Diary coverage appears to be less than 24 hours.</small></div><span class="status review">Review</span></div>
+<div class="issue"><div><b>MUM-0177 · Weekend diary</b><small>Possible gap between recorded episodes.</small></div><span class="status review">Review</span></div>
+<div class="issue"><div><b>MUM-0175 · Follow-up 2</b><small>Follow-up questionnaire has not been submitted.</small></div><span class="status pending">Missing</span></div>
+<div class="issue"><div><b>MUM-0172 · Weekday diary</b><small>Potential overlap between recorded episodes.</small></div><span class="status review">Review</span></div>
+<div class="issue"><div><b>MUM-0169 · Follow-up 1</b><small>Follow-up questionnaire has not been submitted.</small></div><span class="status pending">Missing</span></div></div>
+<div class="note"><b>Developer note:</b> Define transparent checks for incomplete 24-hour coverage, gaps, overlapping episodes and missing follow-ups. Researchers should inspect flagged records and decide how to handle them.</div>
+</section>
+
+<section class="page" id="exports"><h2>CSV data exports</h2><p class="sub">Separate datasets linked through a shared participant identifier.</p>
+<div class="grid exports" style="margin-top:17px">
+<div class="card file"><div class="fileinfo"><b>questionnaire.csv</b><small>One row per participant · baseline questionnaire responses<br>Key: participant_id</small></div><button class="primary" onclick="download('questionnaire')">Download CSV</button></div>
+<div class="card file"><div class="fileinfo"><b>weekday_diary.csv</b><small>One row per diary episode · weekday time diary<br>Key: participant_id + episode identifier</small></div><button class="primary" onclick="download('weekday_diary')">Download CSV</button></div>
+<div class="card file"><div class="fileinfo"><b>weekend_diary.csv</b><small>One row per diary episode · weekend time diary<br>Key: participant_id + episode identifier</small></div><button class="primary" onclick="download('weekend_diary')">Download CSV</button></div>
+<div class="card file"><div class="fileinfo"><b>followup1.csv</b><small>One row per participant · weekday diary follow-up<br>Key: participant_id</small></div><button class="primary" onclick="download('followup1')">Download CSV</button></div>
+<div class="card file"><div class="fileinfo"><b>followup2.csv</b><small>One row per participant · weekend diary follow-up<br>Key: participant_id</small></div><button class="primary" onclick="download('followup2')">Download CSV</button></div>
+</div>
+<div class="note"><b>Important data structure:</b> Every file should contain the same unique <b>participant_id</b>. Questionnaire and follow-up files have one record per participant. Diary files have multiple episode records per participant, so they should be linked to participant-level files using a one-to-many relationship in Stata. These buttons currently download illustrative sample CSVs only; the developer must connect them to stored study data.</div>
+</section>
+
+<section class="page" id="interviews"><h2>Interview interest</h2><p class="sub">Track participants who indicated that they are happy to be contacted about a possible interview.</p>
+<div class="grid three" style="margin:17px 0"><div class="card"><div class="label">Happy to be contacted</div><div class="num">74</div><div class="hint">Illustrative participants</div></div><div class="card"><div class="label">Not interested</div><div class="num">81</div><div class="hint">Illustrative participants</div></div><div class="card"><div class="label">No response recorded</div><div class="num">31</div><div class="hint">Illustrative participants</div></div></div>
+<div class="card"><h3>Participants who expressed interest</h3><p class="desc">The live dashboard should identify participant IDs associated with a “yes” response.</p>
+<div class="tablebox"><table><thead><tr><th>Participant ID</th><th>Response</th><th>Study status</th></tr></thead><tbody><tr><td class="pid">MUM-0186</td><td><span class="status">Yes</span></td><td>Complete</td></tr><tr><td class="pid">MUM-0184</td><td><span class="status">Yes</span></td><td>Complete</td></tr><tr><td class="pid">MUM-0179</td><td><span class="status">Yes</span></td><td>Complete</td></tr><tr><td class="pid">MUM-0176</td><td><span class="status">Yes</span></td><td>Complete</td></tr><tr><td class="pid">MUM-0173</td><td><span class="status">Yes</span></td><td>Complete</td></tr><tr><td class="pid">MUM-0168</td><td><span class="status">Yes</span></td><td>In progress</td></tr></tbody></table></div></div>
+<div class="note">Interview interest means permission to be contacted about a possible interview; it is not consent to participate in the interview itself. Separate participant information and informed consent should be obtained before any interview.</div>
+</section>
+<div class="footer"><span>MUMTIME · Motherhood, Time and Inequality in Cyprus</span><span>Funded by the European Union · Grant Agreement No. 101271573</span></div>
+</main></div>
+<script>
+const info={overview:['Study overview','A snapshot of participant recruitment and study completion.'],participants:['Participant management','Search participants and review their study progress.'],quality:['Data quality','Review potential issues in submitted diary and follow-up records.'],exports:['CSV data exports','Export separate datasets linked through a shared participant identifier.'],interviews:['Interview interest','Identify participants who agreed to be contacted about a possible interview.']};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');let id=b.dataset.page;document.getElementById(id).classList.add('active');title.textContent=info[id][0];subtitle.textContent=info[id][1];window.scrollTo(0,0)});
+function record(id){alert('Participant record for '+id+' is a visual placeholder. The developer should connect this view to participant data.')}
+function filterRows(){let q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('statusFilter').value;document.querySelectorAll('#ptable tbody tr').forEach(r=>r.style.display=r.cells[0].textContent.toLowerCase().includes(q)&&(s==='all'||r.cells[4].textContent.trim()===s)?'':'none')}
+document.getElementById('q').addEventListener('input',filterRows);document.getElementById('statusFilter').addEventListener('change',filterRows);
+const data={
+questionnaire:[['participant_id','age','employment_status'],['MUM-0186','34','Employed'],['MUM-0184','29','Employed']],
+weekday_diary:[['participant_id','episode_id','start_time','end_time','primary_activity'],['MUM-0186','1','00:00','07:00','Sleep'],['MUM-0186','2','07:00','07:30','Personal care'],['MUM-0184','1','00:00','06:45','Sleep']],
+weekend_diary:[['participant_id','episode_id','start_time','end_time','primary_activity'],['MUM-0186','1','00:00','07:30','Sleep'],['MUM-0184','1','00:00','07:00','Sleep']],
+followup1:[['participant_id','day_reflection'],['MUM-0186','Example response'],['MUM-0184','Example response']],
+followup2:[['participant_id','day_reflection'],['MUM-0186','Example response'],['MUM-0184','Example response']]};
+function download(k){let csv=data[k].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=k+'.csv';a.click();URL.revokeObjectURL(url)}
+</script></body></html>
