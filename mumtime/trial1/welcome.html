@@ -121,6 +121,193 @@
         font-size: 1.5rem;
       }
     }
+
+    /* Day-summary preview feature */
+    .day-preview-invitation {
+      margin: -10px 0 30px;
+      padding: 24px 22px;
+      border-radius: 18px;
+      background: var(--mumtime-sage);
+      text-align: center;
+    }
+    .day-preview-invitation h3 {
+      color: var(--mumtime-navy);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+    .day-preview-invitation p {
+      color: #43534f;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .day-preview-link {
+      color: var(--mumtime-navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .day-preview-modal[hidden] { display: none !important; }
+    .day-preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(22, 31, 39, .68);
+    }
+    .day-preview-dialog {
+      position: relative;
+      width: min(940px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      border-radius: 22px;
+      background: #f7f8f6;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .24);
+    }
+    .day-preview-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #e8ede9;
+      color: #263d38;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .day-preview-kicker {
+      color: #648075;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .day-preview-title {
+      color: var(--mumtime-navy);
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-weight: 800;
+      margin: 7px 0 5px;
+    }
+    .day-preview-subtitle { color: #66736e; margin-bottom: 22px; }
+    .day-preview-example {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 11px;
+      border: 1px solid #dce5df;
+      border-radius: 999px;
+      background: #fff;
+      color: #66736e;
+      font-size: .78rem;
+    }
+    .day-preview-panel {
+      margin-bottom: 17px;
+      padding: 21px;
+      border: 1px solid #e4e9e5;
+      border-radius: 16px;
+      background: #fff;
+    }
+    .day-preview-panel h3 {
+      color: var(--mumtime-navy);
+      font-size: 1.02rem;
+      font-weight: 750;
+      margin-bottom: 6px;
+    }
+    .day-preview-muted { color: #718079; font-size: .84rem; line-height: 1.5; }
+    .day-preview-timeline {
+      display: flex;
+      height: 25px;
+      overflow: hidden;
+      margin: 17px 0 9px;
+      border-radius: 8px;
+      background: #edf0ed;
+    }
+    .day-preview-timeline span { display: block; height: 100%; }
+    .day-preview-hours {
+      display: flex;
+      justify-content: space-between;
+      color: #78837e;
+      font-size: .72rem;
+    }
+    .day-preview-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px 18px;
+      margin-top: 18px;
+    }
+    .day-preview-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #46534e;
+      font-size: .87rem;
+    }
+    .day-preview-dot {
+      flex: 0 0 11px;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+    .day-preview-breakdown {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 11px 15px;
+      align-items: center;
+      margin-top: 15px;
+    }
+    .day-preview-breakdown-label { color: #46534e; font-size: .88rem; }
+    .day-preview-breakdown-time {
+      color: var(--mumtime-navy);
+      font-size: .88rem;
+      font-weight: 750;
+      text-align: right;
+    }
+    .day-preview-bar {
+      grid-column: 1 / -1;
+      height: 7px;
+      margin-top: -7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #edf0ed;
+    }
+    .day-preview-bar span { display: block; height: 100%; border-radius: 99px; }
+    .day-preview-insights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .day-preview-insight { padding: 15px; border-radius: 13px; background: #f1f5f1; }
+    .day-preview-insight strong {
+      display: block;
+      color: var(--mumtime-navy);
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+    .day-preview-insight span { color: #63716a; font-size: .8rem; line-height: 1.4; }
+    .day-preview-note {
+      margin-top: 17px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #edf2ee;
+      color: #52635b;
+      font-size: .82rem;
+      line-height: 1.55;
+    }
+    .day-preview-modal-open { overflow: hidden; }
+    @media (max-width: 600px) {
+      .day-preview-dialog { padding: 22px 16px; border-radius: 17px; }
+      .day-preview-legend, .day-preview-insights { grid-template-columns: 1fr; }
+      .day-preview-panel { padding: 17px; }
+    }
   </style>
 </head>
 
@@ -201,6 +388,21 @@
 
       </div>
 
+
+      <!-- Day-summary preview invitation -->
+      <section class="day-preview-invitation" aria-labelledby="dayPreviewInvitationTitle">
+        <h3 id="dayPreviewInvitationTitle">See your day come together.</h3>
+        <p>
+          After completing each time diary, you will receive a visual summary
+          of how you spent your day. The more detail you include, the richer
+          and more complete your personal overview will be.
+        </p>
+        <a href="#daySummaryPreview" class="day-preview-link" id="openDayPreview"
+           aria-haspopup="dialog" aria-controls="daySummaryPreview">
+          Click here to preview your day summary
+        </a>
+      </section>
+
       <!-- Prize draw -->
       <div class="voucher-notice">
 
@@ -249,6 +451,128 @@
     </section>
 
   </main>
+
+
+  <!-- Day-summary preview modal -->
+  <div id="daySummaryPreview" class="day-preview-modal" role="dialog"
+       aria-modal="true" aria-labelledby="dayPreviewTitle"
+       aria-describedby="dayPreviewDescription" hidden>
+    <div class="day-preview-dialog" tabindex="-1">
+      <button type="button" class="day-preview-close" id="closeDayPreview"
+              aria-label="Close day summary preview">&times;</button>
+
+      <div class="day-preview-kicker">Your MUMTIME day summary</div>
+      <h2 class="day-preview-title" id="dayPreviewTitle">Your day at a glance</h2>
+      <p class="day-preview-subtitle" id="dayPreviewDescription">
+        A visual snapshot of how you spent the 24 hours you recorded.
+      </p>
+      <span class="day-preview-example">Illustrative example · Fictional diary data</span>
+
+      <section class="day-preview-panel">
+        <h3>How you spent your 24 hours</h3>
+        <p class="day-preview-muted mb-0">Each part of the day is represented by the main activity recorded.</p>
+        <div class="day-preview-timeline" role="img"
+             aria-label="24-hour timeline: sleep 8 hours, paid work 7 hours, childcare 3 hours, household activities 2 hours, personal care and meals 2 hours, and leisure 2 hours.">
+          <span style="width:33.333%;background:#9eafc6" title="Sleep · 8 hours"></span>
+          <span style="width:29.167%;background:#789b8d" title="Paid work · 7 hours"></span>
+          <span style="width:12.5%;background:#d6ad75" title="Childcare · 3 hours"></span>
+          <span style="width:8.333%;background:#c58f91" title="Household activities · 2 hours"></span>
+          <span style="width:8.333%;background:#a9a0c4" title="Personal care and meals · 2 hours"></span>
+          <span style="width:8.334%;background:#8daeb0" title="Leisure · 2 hours"></span>
+        </div>
+        <div class="day-preview-hours" aria-hidden="true">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+        </div>
+        <div class="day-preview-legend">
+          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#9eafc6"></span>Sleep <strong class="ms-auto">8h</strong></div>
+          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#789b8d"></span>Paid work <strong class="ms-auto">7h</strong></div>
+          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#d6ad75"></span>Childcare <strong class="ms-auto">3h</strong></div>
+          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#c58f91"></span>Household activities <strong class="ms-auto">2h</strong></div>
+          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#a9a0c4"></span>Personal care and meals <strong class="ms-auto">2h</strong></div>
+          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#8daeb0"></span>Leisure <strong class="ms-auto">2h</strong></div>
+        </div>
+      </section>
+
+      <section class="day-preview-panel">
+        <h3>Your activity breakdown</h3>
+        <p class="day-preview-muted mb-0">See how much time you spent on different types of activities.</p>
+        <div class="day-preview-breakdown">
+          <span class="day-preview-breakdown-label">Sleep and personal care</span><span class="day-preview-breakdown-time">8h 45m</span>
+          <div class="day-preview-bar"><span style="width:36.5%;background:#9eafc6"></span></div>
+          <span class="day-preview-breakdown-label">Paid work</span><span class="day-preview-breakdown-time">7h 00m</span>
+          <div class="day-preview-bar"><span style="width:29.2%;background:#789b8d"></span></div>
+          <span class="day-preview-breakdown-label">Childcare and family care</span><span class="day-preview-breakdown-time">3h 15m</span>
+          <div class="day-preview-bar"><span style="width:13.5%;background:#d6ad75"></span></div>
+          <span class="day-preview-breakdown-label">Household activities</span><span class="day-preview-breakdown-time">2h 00m</span>
+          <div class="day-preview-bar"><span style="width:8.3%;background:#c58f91"></span></div>
+          <span class="day-preview-breakdown-label">Meals and leisure</span><span class="day-preview-breakdown-time">3h 00m</span>
+          <div class="day-preview-bar"><span style="width:12.5%;background:#8daeb0"></span></div>
+        </div>
+      </section>
+
+      <section class="day-preview-panel">
+        <h3>More about your day</h3>
+        <p class="day-preview-muted mb-0">Your diary can also show who you spent time with and how you experienced your activities.</p>
+        <div class="day-preview-insights">
+          <div class="day-preview-insight"><strong>5h 20m</strong><span>Time recorded with your children</span></div>
+          <div class="day-preview-insight"><strong>2h 10m</strong><span>Activities recorded with your partner</span></div>
+          <div class="day-preview-insight"><strong>Most enjoyed</strong><span>Time spent relaxing and with family</span></div>
+        </div>
+        <p class="day-preview-note mb-0">
+          This is an example of the kind of overview you could receive.
+          Your own summary will reflect the activities and details you enter
+          in your diary. Some information, such as who you were with, can
+          overlap with your main activities.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('daySummaryPreview');
+      const openButton = document.getElementById('openDayPreview');
+      const closeButton = document.getElementById('closeDayPreview');
+      let previouslyFocusedElement = null;
+
+      function openPreview(event) {
+        event.preventDefault();
+        previouslyFocusedElement = document.activeElement;
+        modal.hidden = false;
+        document.body.classList.add('day-preview-modal-open');
+        closeButton.focus();
+      }
+
+      function closePreview() {
+        modal.hidden = true;
+        document.body.classList.remove('day-preview-modal-open');
+        if (previouslyFocusedElement) previouslyFocusedElement.focus();
+      }
+
+      openButton.addEventListener('click', openPreview);
+      closeButton.addEventListener('click', closePreview);
+
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) closePreview();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (!modal.hidden && event.key === 'Escape') closePreview();
+        if (!modal.hidden && event.key === 'Tab') {
+          const focusable = modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    })();
+  </script>
 
   <!-- Footer -->
   <footer class="mumtime-footer">
