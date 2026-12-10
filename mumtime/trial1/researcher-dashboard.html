@@ -239,26 +239,58 @@ function renderInterview(){const rows=[...state.questionnaire,...state.followup1
 function demoJourney(id,base,complete=true,withdrawn=false){const d=new Date(base+"T09:00:00");const add=(mins)=>new Date(d.getTime()+mins*60000).toISOString().slice(0,19).replace("T"," ");const r={participant_id:id};let offset=0;stageFields.forEach((stage,i)=>{if(i===0||complete||i===1){r[stage.start]=add(offset);if(!(id==="MUM-0007"&&withdrawn)&&!(id==="MUM-0006"&&i>0)&&!(id==="MUM-0005"&&i>1)){r[stage.end]=add(offset+(i===0?18:i===1?32:10));}offset+=(i===0?180:i===1?1440:90);}});if(withdrawn)r.withdrawn="yes";return r;}
 function demoDiarySubmission(id,date,submittedAt,activities){let offset=0;const entries=activities.map((x,i)=>{const e={id:String(i+1),startOffsetMins:offset,endOffsetMins:offset+x[1],activity:x[0]};offset+=x[1];return e;});if(offset<1440)entries.push({id:String(entries.length+1),startOffsetMins:offset,endOffsetMins:1440,activity:"Other / personal time"});return {id:"demo-"+id+"-"+date,respondentId:id,experimentID:"MUMTIME-DEMO",date,status:"completed",submittedAt,payload:{date,status:"completed",timelines:[{name:"Primary activity",entries},{name:"Secondary activity",entries:[{id:"s1",startOffsetMins:420,endOffsetMins:480,activity:"Childcare"},{id:"s2",startOffsetMins:1080,endOffsetMins:1140,activity:"Household work"}]},{name:"Who",entries:[{id:"w1",startOffsetMins:420,endOffsetMins:480,activity:"Child(ren)"},{id:"w2",startOffsetMins:1080,endOffsetMins:1140,activity:"Partner"}]},{name:"Device",entries:[{id:"d1",startOffsetMins:480,endOffsetMins:510,activity:"Mobile phone"}]}]}};}
 function loadDemoData(){
- const now="2026-12-09";
- state.journey=[demoJourney("MUM-0001","2026-12-01",true),demoJourney("MUM-0002","2026-12-02",true),demoJourney("MUM-0003","2026-12-03",true),demoJourney("MUM-0004","2026-12-04",true),demoJourney("MUM-0005","2026-12-07",false),demoJourney("MUM-0006","2026-10-01",false),demoJourney("MUM-0007","2026-12-05",false,true)];
- state.questionnaire=[
- {participant_id:"MUM-0001",age:34,employment_status:"Employed full-time",education:"Master's degree",children_under_10:2,area_of_residence:"Limassol",interview_interest:"Yes"},
- {participant_id:"MUM-0002",age:29,employment_status:"Employed part-time",education:"Bachelor's degree",children_under_10:1,area_of_residence:"Nicosia",interview_interest:"No"},
- {participant_id:"MUM-0003",age:38,employment_status:"Employed full-time",education:"PhD",children_under_10:2,area_of_residence:"Larnaca",interview_interest:"Yes"},
- {participant_id:"MUM-0004",age:32,employment_status:"Self-employed",education:"Master's degree",children_under_10:1,area_of_residence:"Limassol",interview_interest:"Yes"},
- {participant_id:"MUM-0005",age:36,employment_status:"Employed part-time",education:"Bachelor's degree",children_under_10:2,area_of_residence:"Paphos",interview_interest:"No"},
- {participant_id:"MUM-0006",age:31,employment_status:"Employed full-time",education:"Bachelor's degree",children_under_10:1,area_of_residence:"Nicosia",interview_interest:"No"},
- {participant_id:"MUM-0007",age:40,employment_status:"Self-employed",education:"Master's degree",children_under_10:3,area_of_residence:"Larnaca",interview_interest:"Yes"}
+ // Fictional mid-project snapshot: substantial recruitment and staggered progress across all five stages.
+ // All records are synthetic and are replaced when the researcher uploads CSV files.
+ const pad=n=>String(n).padStart(3,"0"), ref=new Date("2026-12-10T12:00:00");
+ const plusDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+ const stamp=(d,h,m)=>{const x=new Date(d);x.setHours(h,m,0,0);return x.toISOString().slice(0,19).replace("T"," ");};
+ const nextWeekday=d=>{const x=new Date(d);while(x.getDay()===0||x.getDay()===6)x.setDate(x.getDate()+1);return x;};
+ const nextSaturday=d=>{const x=new Date(d);while(x.getDay()!==6)x.setDate(x.getDate()+1);return x;};
+ const areas=["Nicosia","Limassol","Larnaca","Paphos","Famagusta district"];
+ const jobs=["Employed full-time","Employed part-time","Self-employed","Public sector","On parental leave"];
+ const education=["Secondary education","Bachelor's degree","Master's degree","PhD"];
+ const ages=[27,29,31,33,35,37,39,41,43];
+ const journey=[],questionnaire=[],followup1=[],followup2=[],diaries=[];
+ const weekdayActivities=[
+  [["Sleep",450],["Personal care",55],["Paid work",420],["Travel",55],["Childcare",210],["Household work",125],["Leisure",85],["Meals",40]],
+  [["Sleep",435],["Personal care",60],["Paid work",465],["Travel",45],["Childcare",195],["Household work",115],["Leisure",80],["Meals",45]],
+  [["Sleep",465],["Personal care",50],["Paid work",390],["Travel",60],["Childcare",240],["Household work",135],["Leisure",75],["Meals",35]],
+  [["Sleep",420],["Personal care",65],["Paid work",450],["Travel",50],["Childcare",220],["Household work",140],["Leisure",70],["Meals",35]]
  ];
- state.questionnaireHeaders=Object.keys(state.questionnaire[0]);
- const times=["2026-12-02 18:20:00","2026-12-03 19:10:00","2026-12-04 18:45:00","2026-12-05 20:05:00","2026-12-08 17:30:00"];
- const day=[ ["Sleep",420],["Personal care",45],["Paid work",480],["Travel",50],["Childcare",180],["Household work",120],["Leisure",90] ];
- const weekend=[["Sleep",480],["Personal care",50],["Childcare",300],["Household work",150],["Leisure",220],["Travel",60]];
- state.diaries=[parseDiary(demoDiarySubmission("MUM-0001","2026-12-01",times[0],day)),parseDiary(demoDiarySubmission("MUM-0001","2026-12-05",times[1],weekend)),parseDiary(demoDiarySubmission("MUM-0002","2026-12-02",times[2],day)),parseDiary(demoDiarySubmission("MUM-0002","2026-12-06",times[3],weekend)),parseDiary(demoDiarySubmission("MUM-0003","2026-12-03",times[4],day))];
- state.followup1=[{participant_id:"MUM-0001",day_reflection:"A typical working day, although childcare took longer than expected."},{participant_id:"MUM-0002",day_reflection:"Work was busier than usual."},{participant_id:"MUM-0003",day_reflection:"Usual weekday routine."}];
- state.followup2=[{participant_id:"MUM-0001",day_reflection:"More family time and less paid work than on a weekday."},{participant_id:"MUM-0002",day_reflection:"A fairly typical weekend day."}];
- state.journeyHeaders=Object.keys(state.journey[0]);
- document.getElementById("loadStatus").textContent="Fictional demonstration data loaded: 7 participants, 5 diary submissions, questionnaire and follow-up examples. Upload CSV files to replace these examples.";
+ const weekendActivities=[
+  [["Sleep",495],["Personal care",60],["Childcare",330],["Household work",180],["Leisure",210],["Travel",75],["Meals",60]],
+  [["Sleep",465],["Personal care",55],["Childcare",360],["Household work",165],["Leisure",240],["Travel",65],["Meals",60]],
+  [["Sleep",510],["Personal care",55],["Childcare",300],["Household work",195],["Leisure",225],["Travel",80],["Meals",45]]
+ ];
+ for(let i=1;i<=92;i++){
+  const id=`MUM-${pad(i)}`,base=plusDays(new Date("2026-10-01T00:00:00"),Math.floor((i-1)*0.72));
+  const qStart=stamp(base,8+(i%3),10+(i*7)%45),qEnd=stamp(base,8+(i%3),10+(i*7)%45+(16+i%13));
+  const r={participant_id:id,questionnaire_started_at:qStart,questionnaire_completed_at:i<=84?qEnd:""};
+  const wdBase=nextWeekday(plusDays(base,2+(i%2))),wdStart=stamp(wdBase,7+(i%3),15+(i*3)%35),wdEnd=stamp(wdBase,19,10+(i*5)%40);
+  if(i<=80)r.weekday_diary_started_at=wdStart;
+  if(i<=76)r.weekday_diary_completed_at=wdEnd;
+  const fu1Date=plusDays(wdBase,1),fu1Start=stamp(fu1Date,18,5+(i*3)%40),fu1End=stamp(fu1Date,18,12+(i*3)%40);
+  if(i<=76)r.followup1_started_at=fu1Start;
+  if(i<=72)r.followup1_completed_at=fu1End;
+  const weBase=nextSaturday(plusDays(wdBase,3)),weStart=stamp(weBase,8+(i%3),20+(i*5)%35),weEnd=stamp(weBase,20,10+(i*7)%40);
+  if(i<=70)r.weekend_diary_started_at=weStart;
+  if(i<=67)r.weekend_diary_completed_at=weEnd;
+  const fu2Date=plusDays(weBase,1),fu2Start=stamp(fu2Date,18,10+(i*7)%35),fu2End=stamp(fu2Date,18,18+(i*7)%35);
+  if(i<=64)r.followup2_started_at=fu2Start;
+  if(i<=61)r.followup2_completed_at=fu2End;
+  if(i===92)r.withdrawn="yes";
+  journey.push(r);
+  if(i<=84){
+   const age=ages[(i*3)%ages.length],employment=jobs[(i*2)%jobs.length],edu=education[(i*5)%education.length];
+   questionnaire.push({participant_id:id,age,employment_status:employment,education:edu,children_under_10:1+(i%3),youngest_child_age_months:[8,14,22,31,42,56,68,84,108][i%9],area_of_residence:areas[(i*2)%areas.length],usual_working_hours_per_week:employment==="Employed part-time"?20+(i%11):employment==="On parental leave"?0:35+(i%9),partner_in_household:i%8===0?"No":"Yes",usual_childcare_support:i%4===0?"Limited / none":i%4===1?"Partner":i%4===2?"Family members":"Formal childcare",interview_interest:i%3===0?"Yes":"No"});
+  }
+  if(i<=72)followup1.push({participant_id:id,day_reflection:["A fairly typical working day, but childcare interruptions made it difficult to concentrate.","The day felt rushed, with little time left for myself.","I had some help with childcare, which made the day more manageable.","Paid work and household responsibilities overlapped throughout the day."][i%4],day_stress_rating:2+(i%4),time_for_self_rating:1+(i%5),unexpected_events:i%3===0?"Yes":"No",unexpected_events_detail:i%3===0?"Childcare arrangements changed at short notice.":""});
+  if(i<=61)followup2.push({participant_id:id,day_reflection:["The weekend involved more childcare and household tasks than I expected.","There was more family time, but little uninterrupted leisure.","I had some personal time while my partner looked after the children.","The day was less structured than a weekday."][i%4],day_stress_rating:1+(i%4),time_for_self_rating:1+((i+2)%5),shared_care:i%5===0?"Mostly me":i%5===1?"Mostly partner":"Shared",unexpected_events:i%4===0?"Yes":"No"});
+  if(i<=76){const d=wdBase,acts=weekdayActivities[i%weekdayActivities.length],submitted=stamp(d,20,15+(i%35));diaries.push(parseDiary(demoDiarySubmission(id,d.toISOString().slice(0,10),submitted,acts)));}
+  if(i<=67){const d=weBase,acts=weekendActivities[i%weekendActivities.length],submitted=stamp(d,20,20+(i%30));diaries.push(parseDiary(demoDiarySubmission(id,d.toISOString().slice(0,10),submitted,acts)));}
+ }
+ state.journey=journey;state.questionnaire=questionnaire;state.questionnaireHeaders=Object.keys(questionnaire[0]);state.journeyHeaders=Object.keys(journey[0]);state.diaries=diaries;state.followup1=followup1;state.followup2=followup2;
+ document.getElementById("loadStatus").textContent="Fictional mid-project demonstration data loaded: 92 recruited participants, 84 baseline questionnaires, 143 diary submissions, 72 weekday follow-ups and 61 weekend follow-ups. Upload CSV files to replace these examples.";
 }
 document.getElementById("diaryFiles").addEventListener("change",e=>loadFiles(e.target,"diary"));
 document.getElementById("questionnaireFile").addEventListener("change",e=>loadFiles(e.target,"questionnaire"));
