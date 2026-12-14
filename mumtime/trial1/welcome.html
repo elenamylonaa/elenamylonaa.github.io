@@ -32,6 +32,29 @@
       display: none !important;
     }
 
+    /* Welcome-page header adjustments */
+    .mumtime-header {
+      background: #ffffff !important;
+    }
+    .mumtime-header::before,
+    .mumtime-header::after {
+      display: none !important;
+      content: none !important;
+    }
+    .mumtime-brand img {
+      max-height: 105px !important;
+      max-width: 290px !important;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    @media (max-width: 700px) {
+      .mumtime-brand img {
+        max-height: 78px !important;
+        max-width: 205px !important;
+      }
+    }
+
     /* Participation cards */
     .participation-steps {
       display: grid;
@@ -75,6 +98,23 @@
       line-height: 1.55;
       color: #555;
       margin: 0;
+    }
+
+    .step-preview-button {
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .step-preview-button:hover,
+    .step-preview-button:focus-visible {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(49, 91, 85, .16);
+      outline: none;
+    }
+    .step-preview-button:focus-visible {
+      outline: 2px solid var(--mumtime-navy);
+      outline-offset: 4px;
     }
 
     /* Prize draw announcement */
@@ -302,6 +342,68 @@
       font-size: .82rem;
       line-height: 1.55;
     }
+
+    /* Clickable step previews */
+    .step-preview-dialog { max-width: 980px; }
+    .step-preview-panel[hidden] { display: none !important; }
+    .step-survey-card {
+      background: #fff; border: 1px solid #dce5df; border-radius: 16px;
+      padding: 25px; box-shadow: 0 8px 28px rgba(30,55,48,.06);
+      color: #263b3b;
+    }
+    .step-survey-kicker, .step-survey-section {
+      color: #315b55; font-size: .75rem; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .step-survey-progress-label { color: #667875; font-size: .82rem; }
+    .step-survey-progress { height: 8px; border-radius: 99px; background: #e8eee9; margin-bottom: 20px; overflow: hidden; }
+    .step-survey-progress span { display: block; width: 14.3%; height: 100%; background: #315b55; }
+    .step-survey-note { color: #667875; font-size: .82rem; margin-bottom: 22px; }
+    .step-survey-note strong, .step-question label strong, .step-question .fw-semibold strong { color: #b94a48; }
+    .step-survey-card h3 { font-size: 1.25rem; font-weight: 700; margin: 6px 0 18px; color: #263b3b; }
+    .step-question { display: flex; gap: 13px; padding: 17px 0; border-top: 1px solid #edf1ed; }
+    .step-question-number { display: inline-flex; flex: 0 0 32px; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #f3f6f3; color: #315b55; font-weight: 700; }
+    .step-fake-select, .step-fake-input {
+      display: flex; justify-content: space-between; align-items: center; max-width: 430px;
+      min-height: 42px; border: 1px solid #ced8d2; border-radius: 7px; padding: 8px 12px;
+      color: #667875; background: #fff; font-size: .92rem;
+    }
+    .step-fake-input { max-width: 230px; }
+    .step-fake-input span { color: #667875; }
+    .step-choice-list { display: grid; gap: 8px; color: #46534e; font-size: .92rem; }
+    .step-survey-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #edf1ed; padding-top: 18px; margin-top: 10px; }
+    .step-survey-back { border: 1px solid #315b55; color: #315b55; border-radius: 999px; padding: 9px 20px; font-size: .9rem; }
+    .step-survey-continue { background: #315b55; color: #fff; border-radius: 999px; padding: 10px 22px; font-size: .9rem; font-weight: 600; }
+    .step-preview-disclaimer { margin: 13px 0 0; color: #718079; font-size: .78rem; text-align: center; }
+    .step-diary-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 17px; }
+    .step-diary-kicker { color: #648075; font-size: .72rem; font-weight: 800; letter-spacing: .1em; }
+    .step-diary-heading h3 { color: #263b3b; font-size: 1.55rem; font-weight: 700; margin: 5px 0; }
+    .step-diary-heading p { color: #687875; margin: 0; font-size: .9rem; }
+    .step-diary-chip { background: #eaf1ec; color: #315b55; border-radius: 999px; padding: 7px 12px; font-size: .78rem; font-weight: 700; }
+    .step-diary-shell { background: #fff; border: 1px solid #dce5df; border-radius: 16px; overflow: hidden; }
+    .step-diary-topline { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #f7faf7; border-bottom: 1px solid #dce5df; padding: 14px 18px; color: #263b3b; }
+    .step-diary-topline span { color: #687875; font-size: .75rem; }
+    .step-diary-scroll { overflow-x: auto; padding: 18px; }
+    .step-time-ruler { display: grid; grid-template-columns: repeat(13, minmax(54px, 1fr)); margin-left: 145px; min-width: 850px; color: #73817e; font-size: .68rem; }
+    .step-time-ruler span { border-left: 1px solid #e8eeea; padding: 0 4px 8px; }
+    .step-diary-row { display: grid; grid-template-columns: 135px minmax(850px, 1fr); align-items: stretch; min-height: 58px; border-top: 1px solid #edf1ed; }
+    .step-row-name { display: flex; align-items: center; padding-right: 8px; color: #344541; font-size: .78rem; font-weight: 650; }
+    .step-track { display: grid; grid-template-columns: repeat(12, 1fr); min-height: 58px; background: repeating-linear-gradient(to right, transparent 0, transparent calc(8.333% - 1px), #e8eeea calc(8.333% - 1px), #e8eeea 8.333%); }
+    .step-track span { display: flex; align-items: center; justify-content: center; min-width: 0; margin: 6px 2px; padding: 3px; border-radius: 6px; color: #344541; font-size: .68rem; font-weight: 650; text-align: center; }
+    .step-track .sleep, .step-diary-legend .sleep { background: #dce7f2; }
+    .step-track .care, .step-diary-legend .care { background: #f4e3c9; }
+    .step-track .work, .step-diary-legend .work { background: #e9e3d3; }
+    .step-track .meal, .step-diary-legend .meal { background: #dcecdf; }
+    .step-track .leisure, .step-diary-legend .leisure { background: #e7e0f1; }
+    .step-diary-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 0 18px 17px; color: #667570; font-size: .75rem; }
+    .step-diary-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+    @media(max-width:600px) {
+      .step-survey-card { padding: 18px 15px; }
+      .step-question { gap: 9px; }
+      .step-diary-scroll { padding: 14px 10px; }
+      .step-diary-topline { padding: 12px 14px; }
+    }
+
     .day-preview-modal-open { overflow: hidden; }
     @media (max-width: 600px) {
       .day-preview-dialog { padding: 22px 16px; border-radius: 17px; }
@@ -314,7 +416,7 @@
 <body>
 
   <!-- Header -->
-  <header class="mumtime-header accent-sage">
+  <header class="mumtime-header">
 
     <div class="mumtime-brand">
       <img src="mumtime-logo-transparent.png" alt="MUMTIME logo">
@@ -362,7 +464,7 @@
       <div class="participation-steps">
 
         <div class="participation-step">
-          <div class="step-number">1</div>
+          <button type="button" class="step-number step-preview-button" data-preview="questionnaire" aria-label="Preview questionnaire">1</button>
           <h3>Questionnaire</h3>
           <p>
             Tell us a little about yourself, your household and your
@@ -371,7 +473,7 @@
         </div>
 
         <div class="participation-step">
-          <div class="step-number">2</div>
+          <button type="button" class="step-number step-preview-button" data-preview="weekday" aria-label="Preview weekday time diary">2</button>
           <h3>Weekday diary</h3>
           <p>
             Record how you spend your time over one 24-hour weekday.
@@ -379,7 +481,7 @@
         </div>
 
         <div class="participation-step">
-          <div class="step-number">3</div>
+          <button type="button" class="step-number step-preview-button" data-preview="weekend" aria-label="Preview weekend time diary">3</button>
           <h3>Weekend diary</h3>
           <p>
             Complete a second 24-hour diary covering one weekend day.
@@ -412,14 +514,7 @@
 
         <p>
           Complete the study for a chance to win one of
-          <strong>25 €50 high-street vouchers.</strong>
-        </p>
-
-        <p>
-          <strong>
-            That's a 1 in 10 chance of winning for the first 250 eligible
-            mothers who complete our study!
-          </strong>
+          <strong>25 €50 high-street vouchers (Zara, Wolt or Public – that's a 1 in 10 chance of winning!).</strong>
         </p>
 
         <p class="mumtime-muted">
@@ -451,6 +546,203 @@
     </section>
 
   </main>
+
+
+
+  <!-- Participation-step previews -->
+  <div id="stepPreviewModal" class="day-preview-modal" role="dialog"
+       aria-modal="true" aria-labelledby="stepPreviewTitle" hidden>
+    <div class="day-preview-dialog step-preview-dialog" tabindex="-1">
+      <button type="button" class="day-preview-close" id="closeStepPreview"
+              aria-label="Close preview">&times;</button>
+
+      <div class="day-preview-kicker">MUMTIME · Participant interface preview</div>
+      <h2 class="day-preview-title" id="stepPreviewTitle">Questionnaire</h2>
+      <p class="day-preview-subtitle" id="stepPreviewSubtitle">
+        An example of the questionnaire participants will complete.
+      </p>
+
+      <section id="questionnairePreview" class="step-preview-panel" hidden>
+        <div class="step-survey-card">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="step-survey-kicker">MUMTIME study</span>
+            <span class="step-survey-progress-label">Section 1 of 7</span>
+          </div>
+          <div class="step-survey-progress"><span></span></div>
+          <p class="step-survey-note"><strong>*</strong> Required questions. You may choose “Prefer not to say” where available.</p>
+          <div class="step-survey-section">SECTION 1</div>
+          <h3>About you</h3>
+
+          <div class="step-question">
+            <span class="step-question-number">1</span>
+            <div class="flex-grow-1">
+              <label class="form-label fw-semibold">What is your nationality? <strong>*</strong></label>
+              <div class="step-fake-select">Please select <span>⌄</span></div>
+            </div>
+          </div>
+
+          <div class="step-question">
+            <span class="step-question-number">2</span>
+            <div class="flex-grow-1">
+              <label class="form-label fw-semibold">How old are you? <strong>*</strong></label>
+              <div class="step-fake-input">Your age <span>years</span></div>
+            </div>
+          </div>
+
+          <div class="step-question">
+            <span class="step-question-number">3</span>
+            <div class="flex-grow-1">
+              <div class="fw-semibold mb-2">How do you describe your gender? <strong>*</strong></div>
+              <div class="step-choice-list">
+                <div>◯ &nbsp; Woman</div>
+                <div>◯ &nbsp; Non-binary / another gender</div>
+                <div>◯ &nbsp; Prefer not to say</div>
+                <div>◯ &nbsp; I prefer to self-describe</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-question">
+            <span class="step-question-number">4</span>
+            <div class="flex-grow-1">
+              <label class="form-label fw-semibold">What is the highest level of education you have completed? <strong>*</strong></label>
+              <div class="step-fake-select">Please select <span>⌄</span></div>
+            </div>
+          </div>
+
+          <div class="step-survey-footer">
+            <span class="step-survey-back">Back</span>
+            <span class="step-survey-continue">Continue</span>
+          </div>
+        </div>
+        <p class="step-preview-disclaimer">Preview only. Answers cannot be entered or submitted here.</p>
+      </section>
+
+      <section id="weekdayPreview" class="step-preview-panel" hidden>
+        <div class="step-diary-heading">
+          <div>
+            <span class="step-diary-kicker">MUMTIME · WEEKDAY TIME DIARY</span>
+            <h3>Your time diary</h3>
+            <p>A visual record of your day, from 04:00 to 04:00.</p>
+          </div>
+          <span class="step-diary-chip">Weekday example</span>
+        </div>
+        <div class="step-diary-shell">
+          <div class="step-diary-topline">
+            <strong>Your day at a glance</strong>
+            <span>Illustrative example · No activities are being recorded</span>
+          </div>
+          <div class="step-diary-scroll">
+            <div class="step-time-ruler">
+              <span>04:00</span><span>06:00</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">★ &nbsp;Primary activity</div>
+              <div class="step-track">
+                <span class="sleep" style="grid-column:1 / 3">Sleeping</span><span class="care" style="grid-column:3 / 4">Care</span><span class="work" style="grid-column:4 / 7">Paid work</span><span class="meal" style="grid-column:7 / 8">Meal</span><span class="work" style="grid-column:8 / 10">Paid work</span><span class="leisure" style="grid-column:10 / 11">Leisure</span><span class="sleep" style="grid-column:11 / 13">Sleeping</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">＋ &nbsp;Secondary activity</div>
+              <div class="step-track">
+                <span class="care" style="grid-column:3 / 4">Childcare</span><span class="meal" style="grid-column:7 / 8">Eating</span><span class="care" style="grid-column:10 / 11">Family time</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">⌂ &nbsp;Location</div>
+              <div class="step-track">
+                <span class="sleep" style="grid-column:1 / 4">Home</span><span class="work" style="grid-column:4 / 10">Work / elsewhere</span><span class="sleep" style="grid-column:10 / 13">Home</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">◎ &nbsp;Who were you with?</div>
+              <div class="step-track">
+                <span class="sleep" style="grid-column:1 / 3">Alone</span><span class="care" style="grid-column:3 / 4">Child(ren)</span><span class="work" style="grid-column:4 / 10">Colleagues / alone</span><span class="care" style="grid-column:10 / 13">Family</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">▣ &nbsp;Device use</div>
+              <div class="step-track">
+                <span class="work" style="grid-column:4 / 7">Computer</span><span class="work" style="grid-column:8 / 9">Computer</span><span class="leisure" style="grid-column:10 / 11">Phone</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">♡ &nbsp;Enjoyment</div>
+              <div class="step-track">
+                <span class="care" style="grid-column:3 / 4">5</span><span class="work" style="grid-column:4 / 7">4</span><span class="meal" style="grid-column:7 / 8">6</span><span class="work" style="grid-column:8 / 10">4</span><span class="leisure" style="grid-column:10 / 11">7</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-diary-legend">
+            <span><i class="sleep"></i>Sleep / home</span><span><i class="care"></i>Care</span><span><i class="work"></i>Work</span><span><i class="meal"></i>Meals</span><span><i class="leisure"></i>Leisure</span>
+          </div>
+        </div>
+        <p class="step-preview-disclaimer">Illustrative preview of the ELiDDI diary layout. No activities are being recorded.</p>
+      </section>
+
+      <section id="weekendPreview" class="step-preview-panel" hidden>
+        <div class="step-diary-heading">
+          <div>
+            <span class="step-diary-kicker">MUMTIME · WEEKEND TIME DIARY</span>
+            <h3>Your time diary</h3>
+            <p>A visual record of your day, from 04:00 to 04:00.</p>
+          </div>
+          <span class="step-diary-chip">Weekend example</span>
+        </div>
+        <div class="step-diary-shell">
+          <div class="step-diary-topline">
+            <strong>Your day at a glance</strong>
+            <span>Illustrative example · No activities are being recorded</span>
+          </div>
+          <div class="step-diary-scroll">
+            <div class="step-time-ruler">
+              <span>04:00</span><span>06:00</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">★ &nbsp;Primary activity</div>
+              <div class="step-track">
+                <span class="sleep" style="grid-column:1 / 3">Sleeping</span><span class="care" style="grid-column:3 / 5">Childcare</span><span class="meal" style="grid-column:5 / 6">Meal</span><span class="care" style="grid-column:6 / 8">Family time</span><span class="leisure" style="grid-column:8 / 10">Leisure</span><span class="care" style="grid-column:10 / 11">Care</span><span class="sleep" style="grid-column:11 / 13">Sleeping</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">＋ &nbsp;Secondary activity</div>
+              <div class="step-track">
+                <span class="care" style="grid-column:3 / 5">Playing</span><span class="meal" style="grid-column:5 / 6">Eating</span><span class="work" style="grid-column:8 / 10">Phone use</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">⌂ &nbsp;Location</div>
+              <div class="step-track">
+                <span class="sleep" style="grid-column:1 / 6">Home</span><span class="leisure" style="grid-column:6 / 10">Outdoors</span><span class="sleep" style="grid-column:10 / 13">Home</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">◎ &nbsp;Who were you with?</div>
+              <div class="step-track">
+                <span class="sleep" style="grid-column:1 / 3">Alone</span><span class="care" style="grid-column:3 / 8">Children / family</span><span class="leisure" style="grid-column:8 / 10">Friends</span><span class="care" style="grid-column:10 / 13">Family</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">▣ &nbsp;Device use</div>
+              <div class="step-track">
+                <span class="work" style="grid-column:4 / 5">Phone</span><span class="work" style="grid-column:8 / 10">Phone</span>
+              </div>
+            </div>
+            <div class="step-diary-row">
+              <div class="step-row-name">♡ &nbsp;Enjoyment</div>
+              <div class="step-track">
+                <span class="care" style="grid-column:3 / 5">6</span><span class="meal" style="grid-column:5 / 6">6</span><span class="care" style="grid-column:6 / 8">7</span><span class="leisure" style="grid-column:8 / 10">8</span><span class="care" style="grid-column:10 / 11">5</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-diary-legend">
+            <span><i class="sleep"></i>Sleep / home</span><span><i class="care"></i>Care</span><span><i class="work"></i>Work</span><span><i class="meal"></i>Meals</span><span><i class="leisure"></i>Leisure</span>
+          </div>
+        </div>
+        <p class="step-preview-disclaimer">Illustrative preview of the ELiDDI diary layout. No activities are being recorded.</p>
+      </section>
+    </div>
+  </div>
 
 
   <!-- Day-summary preview modal -->
@@ -527,6 +819,55 @@
       </section>
     </div>
   </div>
+
+  <script>
+    (function () {
+      const stepModal = document.getElementById('stepPreviewModal');
+      const stepClose = document.getElementById('closeStepPreview');
+      const stepTitle = document.getElementById('stepPreviewTitle');
+      const stepSubtitle = document.getElementById('stepPreviewSubtitle');
+      const previewPanels = {
+        questionnaire: document.getElementById('questionnairePreview'),
+        weekday: document.getElementById('weekdayPreview'),
+        weekend: document.getElementById('weekendPreview')
+      };
+      const previewDetails = {
+        questionnaire: ['Questionnaire', 'An example of the questionnaire participants will complete.'],
+        weekday: ['Weekday diary', 'An example of the ELiDDI time diary for a weekday.'],
+        weekend: ['Weekend diary', 'An example of the ELiDDI time diary for a weekend day.']
+      };
+      let previousStepFocus = null;
+
+      document.querySelectorAll('.step-preview-button').forEach(button => {
+        button.addEventListener('click', () => {
+          const key = button.dataset.preview;
+          if (!previewPanels[key]) return;
+          previousStepFocus = document.activeElement;
+          Object.values(previewPanels).forEach(panel => panel.hidden = true);
+          previewPanels[key].hidden = false;
+          stepTitle.textContent = previewDetails[key][0];
+          stepSubtitle.textContent = previewDetails[key][1];
+          stepModal.hidden = false;
+          document.body.classList.add('day-preview-modal-open');
+          stepClose.focus();
+        });
+      });
+
+      function closeStepPreview() {
+        stepModal.hidden = true;
+        document.body.classList.remove('day-preview-modal-open');
+        if (previousStepFocus) previousStepFocus.focus();
+      }
+
+      stepClose.addEventListener('click', closeStepPreview);
+      stepModal.addEventListener('click', event => {
+        if (event.target === stepModal) closeStepPreview();
+      });
+      document.addEventListener('keydown', event => {
+        if (!stepModal.hidden && event.key === 'Escape') closeStepPreview();
+      });
+    })();
+  </script>
 
   <script>
     (function () {
