@@ -79,13 +79,27 @@
             white-space: nowrap;
         }
 
-        .header-left { justify-self: start; }
-
-        .header-right {
-            justify-self: end;
+        .header-left {
+            justify-self: start;
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 14px;
+        }
+
+        .mumtime-logo {
+            max-height: 108px;
+            max-width: 285px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .header-brand-name {
+            color: #29394b;
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
         }
 
         .logo {
@@ -96,12 +110,19 @@
             object-fit: contain;
         }
 
-        .mumtime-logo {
-            max-height: 88px;
-            max-width: 245px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
+        .institutional-logos-bottom {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 42px;
+            padding: 18px 20px;
+            background: #ffffff;
+        }
+
+        .institutional-logos-bottom .logo {
+            max-height: 58px;
+            max-width: 145px;
         }
 
         .main-container {
@@ -375,12 +396,16 @@
             .header-layout {
                 grid-template-columns: auto 1fr;
                 grid-template-areas:
-                    "brand logos"
+                    "brand brand"
                     "title title";
                 row-gap: 12px;
             }
 
-            .header-left { grid-area: brand; }
+            .header-left {
+                grid-area: brand;
+                justify-self: center;
+                gap: 10px;
+            }
 
             .header-title {
                 grid-area: title;
@@ -388,34 +413,24 @@
                 white-space: normal;
             }
 
-            .header-right {
-                grid-area: logos;
-                gap: 9px;
-            }
-
-            .logo {
-                max-height: 38px;
-                max-width: 82px;
-            }
-
             .mumtime-logo {
-                max-height: 58px;
-                max-width: 155px;
+                max-height: 68px;
+                max-width: 175px;
             }
 
-            .page-header .container > .d-flex {
-                flex-wrap: nowrap !important;
-                gap: 8px !important;
+            .header-brand-name {
+                font-size: 1.25rem;
+                letter-spacing: 1px;
             }
 
-            .page-header .d-flex.align-items-center {
-                gap: 8px !important;
-                flex-shrink: 0;
+            .institutional-logos-bottom {
+                gap: 24px;
+                padding: 16px 12px;
             }
 
-            .page-header .logo {
-                max-height: 35px;
-                max-width: 75px;
+            .institutional-logos-bottom .logo {
+                max-height: 43px;
+                max-width: 112px;
             }
 
             .main-container {
@@ -476,22 +491,10 @@
                         alt="MUMTIME project logo"
                         class="mumtime-logo"
                     >
+                    <span class="header-brand-name">MUMTIME</span>
                 </div>
 
                 <h1 class="header-title">Study Information and Consent</h1>
-
-                <div class="header-right">
-                    <img
-                        src="EU-logo.png"
-                        alt="European Union logo"
-                        class="logo"
-                    >
-                    <img
-                        src="UCY-eng-logo.png"
-                        alt="University of Cyprus logo"
-                        class="logo"
-                    >
-                </div>
             </div>
         </div>
     </header>
@@ -1270,6 +1273,21 @@
         </div>
 
     </main>
+
+
+    <!-- Institutional logos -->
+    <div class="institutional-logos-bottom" aria-label="Project institutions and funder">
+        <img
+            src="UCY-eng-logo.png"
+            alt="University of Cyprus logo"
+            class="logo"
+        >
+        <img
+            src="EU-logo.png"
+            alt="European Union logo"
+            class="logo"
+        >
+    </div>
 
 
     <!-- Footer -->
