@@ -27,32 +27,140 @@
       color: #444;
     }
 
-    /* Hide the eyebrow on this page */
-    .mumtime-page-heading .mumtime-eyebrow {
-      display: none !important;
+    /* Welcome page redesign: centred card, soft background and responsive branding */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f1eef7 0%, #faf4ef 48%, #edf3ee 100%) !important;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* Welcome-page header adjustments */
-    .mumtime-header {
-      background: #ffffff !important;
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(1px);
     }
-    .mumtime-header::before,
-    .mumtime-header::after {
-      display: none !important;
-      content: none !important;
+
+    body::before {
+      width: 340px;
+      height: 340px;
+      top: -190px;
+      left: -100px;
+      background: rgba(205, 194, 225, .28);
     }
-    .mumtime-brand img {
-      height: 315px !important;
-      max-height: none !important;
-      max-width: 870px !important;
-      width: auto !important;
+
+    body::after {
+      width: 390px;
+      height: 390px;
+      right: -150px;
+      bottom: -190px;
+      background: rgba(190, 215, 197, .30);
+    }
+
+    .mumtime-header { display: none !important; }
+
+    .mumtime-main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 48px 24px 24px;
+    }
+
+    .mumtime-card {
+      background: rgba(255, 255, 255, .97) !important;
+      border: 1px solid rgba(220, 225, 219, .9);
+      border-radius: 24px !important;
+      box-shadow: 0 14px 45px rgba(37, 54, 65, .09) !important;
+      padding: 42px 48px !important;
+    }
+
+    .welcome-brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 22px;
+    }
+
+    .welcome-brand img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(100%, 290px);
+      max-height: 112px;
       object-fit: contain;
     }
+
+    .mumtime-page-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .mumtime-page-heading h1 {
+      color: var(--mumtime-navy);
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .welcome-intro .welcome-tagline {
+      color: var(--mumtime-navy);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .institutional-logos-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 42px;
+      padding: 8px 20px 24px;
+    }
+
+    .institutional-logos-bottom img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 118px;
+      max-height: 54px;
+      object-fit: contain;
+    }
+
+    .mumtime-footer {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+      border-top: 0 !important;
+      padding-top: 8px !important;
+    }
+
     @media (max-width: 700px) {
-      .mumtime-brand img {
-        height: 234px !important;
-        max-height: none !important;
-        max-width: 615px !important;
+      .mumtime-main { padding: 22px 14px 16px; }
+      .mumtime-card {
+        padding: 28px 20px !important;
+        border-radius: 19px !important;
+      }
+      .welcome-brand { margin-bottom: 16px; }
+      .welcome-brand img {
+        max-width: min(100%, 230px);
+        max-height: 88px;
+      }
+      .mumtime-page-heading { margin-bottom: 24px; }
+      .institutional-logos-bottom {
+        gap: 28px;
+        padding: 8px 16px 18px;
+      }
+      .institutional-logos-bottom img {
+        max-width: 92px;
+        max-height: 43px;
       }
     }
 
@@ -447,31 +555,21 @@
 
 <body>
 
-  <!-- Header -->
-  <header class="mumtime-header">
-
-    <div class="mumtime-brand">
-      <img src="mumtime-logo-transparent.png" alt="MUMTIME logo">
-    </div>
-
-    <div class="mumtime-page-heading">
-      <h1>Welcome to MUMTIME</h1>
-    </div>
-
-    <div class="mumtime-institutional-logos">
-      <img src="EU-logo.png" alt="European Union">
-      <img src="UCY-eng-logo.png" alt="University of Cyprus">
-    </div>
-
-  </header>
-
   <!-- Main content -->
   <main class="mumtime-main">
 
     <section class="mumtime-card">
 
+      <div class="welcome-brand">
+        <img src="mumtime-logo-transparent.png" alt="MUMTIME logo">
+      </div>
+
+      <div class="mumtime-page-heading">
+        <h1>Welcome to MUMTIME</h1>
+      </div>
+
       <div class="welcome-intro">
-        <h2>Your time matters.</h2>
+        <h2 class="welcome-tagline">Your time matters.</h2>
 
         <p>
           Thank you for your interest in taking part in MUMTIME, a research
@@ -579,7 +677,10 @@
 
   </main>
 
-
+  <div class="institutional-logos-bottom" aria-label="Project institutions and funder">
+    <img src="UCY-eng-logo.png" alt="University of Cyprus">
+    <img src="EU-logo.png" alt="European Union">
+  </div>
 
   <!-- Participation-step previews -->
   <div id="stepPreviewModal" class="day-preview-modal" role="dialog"
