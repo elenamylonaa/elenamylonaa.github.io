@@ -12,19 +12,76 @@
       --mumtime-green: #315b55;
       --mumtime-pale: #f3f6f3;
       --mumtime-line: #dce5df;
+      --mumtime-navy: #20364b;
     }
-    body { background: #f6f7f5; color: var(--mumtime-ink); font-family: Arial, sans-serif; }
-    .site-header, .site-footer { background: #fff; }
-    .site-header { border-bottom: 1px solid var(--mumtime-line); background: linear-gradient(115deg, #f1eefa 0%, #fbf0ef 52%, #edf4ef 100%); position: relative; overflow: hidden; }
-    .header-inner { position: relative; z-index: 1; min-height: 112px; }
-    .header-title { color: var(--mumtime-ink); font-size: clamp(1.25rem, 2.5vw, 1.8rem); font-weight: 600; text-align: center; }
-    .site-header::before, .site-header::after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); opacity: .35; pointer-events: none; }
-    .site-header::before { width: 210px; height: 150px; background: #d9cdec; left: 22%; top: -90px; }
-    .site-header::after { width: 190px; height: 150px; background: #d8e9dc; right: 12%; bottom: -105px; }
-    .mumtime-logo { max-height: 150px; max-width: 400px; width: auto; height: auto; }
-    .partner-logo { max-height: 55px; max-width: 150px; width: auto; height: auto; object-fit: contain; }
-    .page-wrap { max-width: 920px; }
-    .survey-card { background: #fff; border: 1px solid var(--mumtime-line); border-radius: 18px; box-shadow: 0 8px 28px rgba(30,55,48,.06); }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f1eef7 0%, #faf4ef 48%, #edf3ee 100%);
+      color: var(--mumtime-ink);
+      font-family: Arial, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+    body::before {
+      width: 340px; height: 340px; top: -190px; left: -100px;
+      background: rgba(205, 194, 225, .28);
+    }
+    body::after {
+      width: 390px; height: 390px; right: -150px; bottom: -190px;
+      background: rgba(190, 215, 197, .30);
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      padding-top: 38px !important;
+      padding-bottom: 24px !important;
+    }
+
+    .survey-card {
+      background: rgba(255, 255, 255, .97);
+      border: 1px solid rgba(220, 225, 219, .9);
+      border-radius: 24px;
+      box-shadow: 0 14px 45px rgba(37, 54, 65, .09);
+      padding: 42px 48px !important;
+    }
+
+    .questionnaire-brand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 0 auto 28px;
+    }
+    .questionnaire-brand img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(100%, 390px);
+      max-height: 148px;
+      object-fit: contain;
+    }
+    .questionnaire-brand-name {
+      color: var(--mumtime-navy);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1;
+      margin-top: -3px;
+    }
+
     .section-kicker { color: var(--mumtime-green); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     h1, h2, h3 { color: var(--mumtime-ink); }
     .progress { height: 8px; background: #e8eee9; }
@@ -38,9 +95,11 @@
     .life-satisfaction-option:has(input:checked) { background: #14213d; border-color: #14213d; color: #fff; }
     .care-option { padding: .65rem .75rem; border: 1px solid var(--mumtime-line); border-radius: .6rem; margin-bottom: .55rem; }
     .care-followup { background: var(--mumtime-pale); border-radius: .5rem; padding: .65rem .75rem; }
-    .responsibility-table { min-width: 850px; }
-    .responsibility-table th, .responsibility-table td { vertical-align: middle; }
-    .responsibility-table td:not(:first-child), .responsibility-table th:not(:first-child) { text-align: center; width: 105px; }
+    .responsibility-table { width: 100%; min-width: 0; table-layout: fixed; }
+    .responsibility-table th, .responsibility-table td { vertical-align: middle; overflow-wrap: anywhere; }
+    .responsibility-table th:first-child { width: 37%; }
+    .responsibility-table td:not(:first-child), .responsibility-table th:not(:first-child) { text-align: center; width: 12.6%; }
+    .responsibility-table td, .responsibility-table th { padding: .5rem .35rem; font-size: .88rem; }
     .responsibility-table input[type="radio"] { width: 1.1rem; height: 1.1rem; }
     .question-block { padding: 1.2rem 0; border-bottom: 1px solid #edf1ed; }
     .question-block:last-child { border-bottom: 0; }
@@ -53,21 +112,52 @@
     .matrix-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .55rem; }
     .matrix-options .form-check { margin: 0; padding: .5rem .55rem .5rem 1.8rem; border: 1px solid #e6ece7; border-radius: 9px; background: #fbfcfb; }
     .matrix-options .form-check-label { line-height: 1.35; }
-    .eligibility-note { border-left: 4px solid var(--mumtime-green); background: #eef4f0; }
+    .eligibility-note { border-left: 4px solid var(--mumtime-green); background: rgba(255,255,255,.88); border-radius: 12px; }
     .conditional-details[hidden] { display: none !important; }
     .matrix-row legend { line-height: 1.45; }
-    .header-title { letter-spacing: .02em; }
     .section-panel { display: none; }
     .section-panel.active { display: block; }
     .step-label { font-size: .85rem; color: #667875; }
     .required-note { font-size: .88rem; color: #667875; }
-    .site-footer { border-top: 1px solid var(--mumtime-line); }
-    @media (max-width: 575.98px) {
-      .mumtime-logo { max-height: 70px; max-width: 190px; }
-      .header-inner { min-height: 90px; }
-      .header-title { width: 100%; order: 3; }
-      .partner-logo { max-height: 42px; max-width: 105px; }
-      .survey-card { border-radius: 14px; }
+
+    .institutional-logos-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 42px;
+      width: 100%;
+      background: #fff;
+      padding: 12px 20px 24px;
+    }
+    .institutional-logos-bottom img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 118px;
+      max-height: 54px;
+      object-fit: contain;
+    }
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+      border-top: 0 !important;
+      padding-top: 8px !important;
+    }
+
+    @media (max-width: 767.98px) {
+      .responsibility-table { min-width: 760px; }
+    }
+    @media (max-width: 700px) {
+      .page-wrap { padding-top: 22px !important; padding-bottom: 16px !important; }
+      .survey-card { padding: 28px 20px !important; border-radius: 19px; }
+      .questionnaire-brand { margin-bottom: 22px; }
+      .questionnaire-brand img { max-width: min(100%, 320px); max-height: 124px; }
+      .questionnaire-brand-name { font-size: 1.05rem; }
+      .institutional-logos-bottom { gap: 28px; padding: 12px 16px 18px; }
+      .institutional-logos-bottom img { max-width: 92px; max-height: 43px; }
       .matrix-options { display: grid; grid-template-columns: 1fr; gap: .55rem; }
       .matrix-options .form-check { min-width: 0; }
       .matrix-options .form-check-label { font-size: .9rem; }
@@ -75,17 +165,6 @@
   </style>
 </head>
 <body>
-<header class="site-header py-3">
-  <div class="container header-inner d-flex align-items-center justify-content-between gap-3 flex-wrap">
-    <img src="mumtime-logo-transparent.png" class="mumtime-logo" alt="MUMTIME">
-    <div class="header-title flex-grow-1">MUMTIME</div>
-    <div class="d-flex align-items-center gap-3 ms-auto">
-      <img src="EU-logo.png" class="partner-logo" alt="European Union">
-      <img src="UCY-eng-logo.png" class="partner-logo" alt="University of Cyprus">
-    </div>
-  </div>
-</header>
-
 <main class="container page-wrap py-4 py-md-5">
   <div id="eligibilityReminder" class="alert eligibility-note mb-4" role="note">
     <strong>Important eligibility reminder</strong>
@@ -94,6 +173,10 @@
 
   <!-- Participant ID gate -->
   <section id="idGate" class="survey-card p-4 p-md-5">
+    <div class="questionnaire-brand">
+      <img src="mumtime-logo-transparent.png" alt="MUMTIME logo">
+      <div class="questionnaire-brand-name">MUMTIME</div>
+    </div>
     <div class="section-kicker mb-2">MUMTIME study</div>
     <h1 class="h2 mb-3">Welcome to the questionnaire</h1>
     <p class="mb-2">Please enter the participant ID you received by email to continue.</p>
@@ -108,6 +191,10 @@
 
   <!-- Questionnaire -->
   <section id="survey" class="survey-card p-4 p-md-5 mt-4" hidden>
+    <div class="questionnaire-brand">
+      <img src="mumtime-logo-transparent.png" alt="MUMTIME logo">
+      <div class="questionnaire-brand-name">MUMTIME</div>
+    </div>
     <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
       <span class="section-kicker">MUMTIME study</span>
       <span class="step-label" id="stepText">Section 1 of 7</span>
@@ -359,7 +446,11 @@
           <div class="d-flex gap-3"><span class="question-number">10</span><div class="flex-grow-1">
             <label for="childrenCount" class="form-label fw-semibold">How many children do you have? <span class="text-danger">*</span></label>
             <input type="number" min="0" max="30" id="childrenCount" name="children_count" class="form-control" style="max-width:180px" required>
-            <div id="childrenAgesWrap" class="mt-3" hidden><label class="form-label fw-semibold">What are their ages?</label><p class="hint">Please enter the age of each child in a separate box.</p><div id="childrenAgeInputs" class="row g-2"></div></div>
+            <div id="childrenAgesWrap" class="mt-3" hidden>
+              <label class="form-label fw-semibold">What are their ages?</label>
+              <p class="hint">Please enter each child's age in years and months (e.g. 1 year and 2 months, or 0 years and 7 months).</p>
+              <div id="childrenAgeInputs" class="row g-3"></div>
+            </div>
           </div></div>
         </div>
         <div class="question-block">
@@ -812,15 +903,7 @@
                     </div>
                   </div>
 <div class="care-option">
-                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A residential care home or nursing home" data-care-option="adult_provider_residential"> <span class="form-check-label">A residential care home or nursing home</span></label>
-                    <div class="care-followup mt-2" data-care-followup="adult_provider_residential" hidden>
-                      
-                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
-                      <div class="d-flex gap-3">
-                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_residential_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
-                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_residential_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
-                      </div>
-                    </div>
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A residential care home or nursing home" data-care-option="adult_provider_residential"> <span class="form-check-label">A residential care home or nursing home</span></label></div>
                   </div>
 <div class="care-option">
                     <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="Public or community care services" data-care-option="adult_provider_public"> <span class="form-check-label">Public or community care services</span></label>
@@ -896,7 +979,11 @@
   </section>
 </main>
 
-<footer class="site-footer py-3 mt-4">
+<div class="institutional-logos-bottom" aria-label="Project institutions and funder">
+  <img src="UCY-eng-logo.png" alt="University of Cyprus">
+  <img src="EU-logo.png" alt="European Union">
+</div>
+<footer class="site-footer py-3 mt-2">
   <div class="container text-center">
     <p class="small text-secondary mb-0">Funded under: Marie Skłodowska-Curie Actions (MSCA) | Project: MUMTIME | Grant agreement ID: 101271573</p>
   </div>
@@ -971,6 +1058,7 @@
       container.querySelectorAll('input[type="checkbox"][data-care-option]').forEach(checkbox => {
         const option = checkbox.closest(".care-option");
         const followup = option.querySelector(".care-followup");
+        if (!followup) return;
         followup.hidden = !checkbox.checked;
         followup.querySelectorAll("input").forEach(field => {
           field.disabled = !checkbox.checked;
@@ -1005,6 +1093,7 @@
       const checkbox = option.querySelector('input[type="checkbox"][data-care-option]');
       const followup = option.querySelector(".care-followup");
       checkbox.disabled = !active;
+      if (!followup) return;
       followup.hidden = !active || !checkbox.checked;
       followup.querySelectorAll("input").forEach(field => {
         field.disabled = !active || !checkbox.checked;
@@ -1186,16 +1275,34 @@
     const active = document.querySelector('input[name="social_class"]:checked')?.value === "Other / self-describe";
     const field = document.getElementById("socialClassOther"); field.disabled = !active; if (!active) field.value = "";
   }));
-  document.getElementById("childrenCount").addEventListener("input", e => {
+    document.getElementById("childrenCount").addEventListener("input", e => {
     const count = Math.max(0, Math.min(30, Number(e.target.value) || 0));
     const wrap = document.getElementById("childrenAgesWrap");
     const container = document.getElementById("childrenAgeInputs");
     wrap.hidden = count === 0;
-    const previous = [...container.querySelectorAll("input")].map(input => input.value);
+
+    const previousYears = [...container.querySelectorAll('input[name="children_ages_years[]"]')].map(input => input.value);
+    const previousMonths = [...container.querySelectorAll('input[name="children_ages_months[]"]')].map(input => input.value);
+
     container.innerHTML = Array.from({length: count}, (_, i) => `
-      <div class="col-6 col-sm-4"><label class="form-label" for="childAge${i+1}">Child ${i+1}</label>
-      <div class="input-group"><input type="number" min="0" max="110" step="0.5" id="childAge${i+1}" name="children_ages[]" class="form-control child-age-input" placeholder="Age" required><span class="input-group-text">years</span></div></div>`).join("");
-    container.querySelectorAll("input").forEach((input, i) => { input.value = previous[i] || ""; });
+      <div class="col-12 col-md-6">
+        <fieldset class="border rounded-3 p-3 h-100">
+          <legend class="float-none w-auto px-1 fs-6 fw-semibold mb-2">Child ${i+1}</legend>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label" for="childAgeYears${i+1}">Years</label>
+              <input type="number" min="0" max="110" step="1" id="childAgeYears${i+1}" name="children_ages_years[]" class="form-control" placeholder="0" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="childAgeMonths${i+1}">Months</label>
+              <input type="number" min="0" max="11" step="1" id="childAgeMonths${i+1}" name="children_ages_months[]" class="form-control" placeholder="0" required>
+            </div>
+          </div>
+        </fieldset>
+      </div>`).join("");
+
+    container.querySelectorAll('input[name="children_ages_years[]"]').forEach((input, i) => { input.value = previousYears[i] || ""; });
+    container.querySelectorAll('input[name="children_ages_months[]"]').forEach((input, i) => { input.value = previousMonths[i] || ""; });
   });
   document.querySelectorAll('input[name="chronic_conditions"]').forEach(el => el.addEventListener("change", () => {
     const answer = document.querySelector('input[name="chronic_conditions"]:checked')?.value || "";
