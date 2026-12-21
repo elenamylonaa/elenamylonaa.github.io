@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
     <title>MUMTIME | Motherhood, time and inequality in Cyprus and beyond</title>
 
@@ -1909,6 +1909,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
         </div>
 
 
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="const menu=document.querySelector('.nav-links'); const opened=menu.classList.toggle('open'); this.setAttribute('aria-expanded', opened); this.textContent=opened ? 'Menu −' : 'Menu +';">Menu +</button>
+
         <div class="nav-links">
             <a href="#project">The Project</a>
             <a href="#news">News</a>
@@ -1928,8 +1930,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
                 Motherhood · Time · Inequality
             </div>
 
-            <h1>
-                MUM<br>TIME
+            <h1 class="project-wordmark">
+                <span class="word-mum">MUM</span><span class="word-time">TIME</span>
             </h1>
 
             <div class="hero-title">
@@ -1952,7 +1954,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
         <div class="portrait-wrap" aria-label="MUMTIME project identity">
 
             <div class="portrait-frame">
-                <img src="/mumtime/trial1/mumtime-logo.png" alt="MUMTIME project logo">
+                <img src="/mumtime/trial1/mumtime-logo-transparent.png" alt="MUMTIME project logo">
             </div>
 
 
@@ -2544,6 +2546,128 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
   .portrait-frame { outline: 0 !important; box-shadow: none !important; }
 }
 </style>
+
+
+<style>
+/* Final hero treatment: expressive wordmark paired with the transparent project logo. */
+.hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, .82fr);
+  align-items: center;
+  gap: clamp(32px, 5.5vw, 82px);
+  padding: clamp(66px, 8vw, 112px) 0 clamp(76px, 8vw, 112px);
+}
+.hero-copy { max-width: 760px; min-width: 0; }
+.hero h1.project-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 22px 0 30px;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(100px, 13.2vw, 190px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: .66;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+}
+.project-wordmark .word-mum { color: var(--burgundy); }
+.project-wordmark .word-time { color: var(--terracotta); margin-left: .34em; }
+.portrait-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+.portrait-frame {
+  width: min(440px, 100%);
+  aspect-ratio: auto;
+  height: auto;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.portrait-frame::before { display: none !important; content: none !important; }
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  transform: none !important;
+  filter: none !important;
+}
+.portrait-frame:hover img { transform: none !important; }
+.portrait-caption { display: none !important; }
+@media (max-width: 850px) {
+  .hero { grid-template-columns: 1fr; gap: 34px; padding: 54px 0 70px; }
+  .hero-copy { order: 1; }
+  .hero h1.project-wordmark { font-size: clamp(92px, 19vw, 148px); margin: 24px 0 30px; }
+  .portrait-wrap { order: 2; width: min(82%, 420px); margin: 0 auto !important; }
+  .portrait-frame img { max-height: 330px; }
+}
+@media (max-width: 480px) {
+  .hero h1.project-wordmark { font-size: clamp(76px, 19vw, 100px); }
+  .portrait-wrap { width: min(88%, 340px); }
+  .portrait-frame img { max-height: 280px; }
+}
+</style>
+
+
+<style>
+/* Final refinement: no decorative circles; expandable navigation like the personal site. */
+.hero { overflow: visible !important; }
+.hero::before, .hero::after { content: none !important; display: none !important; }
+.portrait-frame {
+  width: min(440px, 100%) !important;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.portrait-frame::before, .portrait-frame::after { content: none !important; display: none !important; }
+.portrait-frame img { width: 100%; height: auto; object-fit: contain; }
+.menu-toggle { display: none; background: none; border: 0; padding: 8px 0; color: var(--burgundy); cursor: pointer; font: 10px 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 850px) {
+  nav { position: relative; flex-wrap: wrap; align-items: center !important; gap: 12px !important; padding: 20px 0 !important; }
+  .menu-toggle { display: block; margin-left: auto; }
+  .nav-links {
+    display: none !important; position: absolute; z-index: 20; top: calc(100% + 1px); left: -25px; right: -25px;
+    width: auto; padding: 20px 25px 24px; background: var(--cream); border-bottom: 1px solid var(--line);
+    flex-direction: column; align-items: flex-start; gap: 17px !important;
+  }
+  .nav-links.open { display: flex !important; }
+  .nav-links a { font-size: 10px !important; }
+  .hero { overflow: visible !important; }
+}
+@media (max-width: 550px) {
+  .nav-links { left: -25px; right: -25px; }
+}
+</style>
+<script>
+document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+  const menu = document.querySelector('.nav-links');
+  const toggle = document.querySelector('.menu-toggle');
+  menu.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.textContent = 'Menu +';
+}));
+</script>
 
 </body>
 
