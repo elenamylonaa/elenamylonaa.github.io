@@ -169,7 +169,7 @@
     /* Participation cards */
     .participation-steps {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
       margin: 35px 0;
     }
@@ -209,6 +209,19 @@
       line-height: 1.55;
       color: #555;
       margin: 0;
+    }
+
+    .participation-step-thanks {
+      background: var(--mumtime-navy);
+      border-color: var(--mumtime-navy);
+    }
+    .participation-step-thanks .step-number {
+      background: #ffffff;
+      color: var(--mumtime-navy);
+    }
+    .participation-step-thanks h3,
+    .participation-step-thanks p {
+      color: #ffffff;
     }
 
     .step-preview-button {
@@ -456,6 +469,23 @@
 
     /* Clickable step previews */
     .step-preview-dialog { max-width: 980px; }
+    .thankyou-preview-dialog {
+      width: min(940px, 100%);
+      padding: 26px;
+    }
+    .thankyou-preview-frame {
+      display: block;
+      width: 100%;
+      height: 68vh;
+      min-height: 480px;
+      border: 1px solid #e4e9e5;
+      border-radius: 12px;
+      background: #f2f4f2;
+    }
+    @media(max-width:600px) {
+      .thankyou-preview-dialog { padding: 20px 12px; }
+      .thankyou-preview-frame { height: 72vh; min-height: 420px; }
+    }
     .step-preview-notice {
       display: flex;
       align-items: center;
@@ -620,22 +650,16 @@
           </p>
         </div>
 
+        <div class="participation-step participation-step-thanks">
+          <button type="button" class="step-number step-preview-button" id="openThankYouPreview" aria-label="Preview your thank-you email">4</button>
+          <h3>Our thanks to you</h3>
+          <p>
+            Everyone who completes the study will receive a personalised summary of their weekday and weekend time diaries by email.
+          </p>
+        </div>
+
       </div>
 
-
-      <!-- Day-summary preview invitation -->
-      <section class="day-preview-invitation" aria-labelledby="dayPreviewInvitationTitle">
-        <h3 id="dayPreviewInvitationTitle">See your day come together.</h3>
-        <p>
-          After completing each time diary, you will receive a visual summary
-          of how you spent your day. The more detail you include, the richer
-          and more complete your personal overview will be.
-        </p>
-        <a href="#daySummaryPreview" class="day-preview-link" id="openDayPreview"
-           aria-haspopup="dialog" aria-controls="daySummaryPreview">
-          Click here to preview your day summary
-        </a>
-      </section>
 
       <!-- Prize draw -->
       <div class="voucher-notice">
@@ -884,79 +908,73 @@
     </div>
   </div>
 
-
-  <!-- Day-summary preview modal -->
-  <div id="daySummaryPreview" class="day-preview-modal" role="dialog"
-       aria-modal="true" aria-labelledby="dayPreviewTitle"
-       aria-describedby="dayPreviewDescription" hidden>
-    <div class="day-preview-dialog" tabindex="-1">
-      <button type="button" class="day-preview-close" id="closeDayPreview"
-              aria-label="Close day summary preview">&times;</button>
-
-      <div class="day-preview-kicker">Your MUMTIME day summary</div>
-      <h2 class="day-preview-title" id="dayPreviewTitle">Your day at a glance</h2>
-      <p class="day-preview-subtitle" id="dayPreviewDescription">
-        A visual snapshot of how you spent the 24 hours you recorded.
-      </p>
-      <span class="day-preview-example">Illustrative example · Fictional diary data</span>
-
-      <section class="day-preview-panel">
-        <h3>How you spent your 24 hours</h3>
-        <p class="day-preview-muted mb-0">Each part of the day is represented by the main activity recorded.</p>
-        <div class="day-preview-timeline" role="img"
-             aria-label="24-hour timeline: sleep 8 hours, paid work 7 hours, childcare 3 hours, household activities 2 hours, personal care and meals 2 hours, and leisure 2 hours.">
-          <span style="width:33.333%;background:#9eafc6" title="Sleep · 8 hours"></span>
-          <span style="width:29.167%;background:#789b8d" title="Paid work · 7 hours"></span>
-          <span style="width:12.5%;background:#d6ad75" title="Childcare · 3 hours"></span>
-          <span style="width:8.333%;background:#c58f91" title="Household activities · 2 hours"></span>
-          <span style="width:8.333%;background:#a9a0c4" title="Personal care and meals · 2 hours"></span>
-          <span style="width:8.334%;background:#8daeb0" title="Leisure · 2 hours"></span>
-        </div>
-        <div class="day-preview-hours" aria-hidden="true">
-          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
-        </div>
-        <div class="day-preview-legend">
-          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#9eafc6"></span>Sleep <strong class="ms-auto">8h</strong></div>
-          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#789b8d"></span>Paid work <strong class="ms-auto">7h</strong></div>
-          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#d6ad75"></span>Childcare <strong class="ms-auto">3h</strong></div>
-          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#c58f91"></span>Household activities <strong class="ms-auto">2h</strong></div>
-          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#a9a0c4"></span>Personal care and meals <strong class="ms-auto">2h</strong></div>
-          <div class="day-preview-legend-item"><span class="day-preview-dot" style="background:#8daeb0"></span>Leisure <strong class="ms-auto">2h</strong></div>
-        </div>
-      </section>
-
-      <section class="day-preview-panel">
-        <h3>Your activity breakdown</h3>
-        <p class="day-preview-muted mb-0">See how much time you spent on different types of activities.</p>
-        <div class="day-preview-breakdown">
-          <span class="day-preview-breakdown-label">Sleep and personal care</span><span class="day-preview-breakdown-time">8h 45m</span>
-          <div class="day-preview-bar"><span style="width:36.5%;background:#9eafc6"></span></div>
-          <span class="day-preview-breakdown-label">Paid work</span><span class="day-preview-breakdown-time">7h 00m</span>
-          <div class="day-preview-bar"><span style="width:29.2%;background:#789b8d"></span></div>
-          <span class="day-preview-breakdown-label">Childcare and family care</span><span class="day-preview-breakdown-time">3h 15m</span>
-          <div class="day-preview-bar"><span style="width:13.5%;background:#d6ad75"></span></div>
-          <span class="day-preview-breakdown-label">Household activities</span><span class="day-preview-breakdown-time">2h 00m</span>
-          <div class="day-preview-bar"><span style="width:8.3%;background:#c58f91"></span></div>
-          <span class="day-preview-breakdown-label">Meals and leisure</span><span class="day-preview-breakdown-time">3h 00m</span>
-          <div class="day-preview-bar"><span style="width:12.5%;background:#8daeb0"></span></div>
-        </div>
-      </section>
-
-      <section class="day-preview-panel">
-        <h3>More about your day</h3>
-        <p class="day-preview-muted mb-0">Your diary can also show who you spent time with and how you experienced your activities.</p>
-        <div class="day-preview-insights">
-          <div class="day-preview-insight"><strong>5h 20m</strong><span>Time recorded with your children</span></div>
-          <div class="day-preview-insight"><strong>2h 10m</strong><span>Activities recorded with your partner</span></div>
-          <div class="day-preview-insight"><strong>Most enjoyed</strong><span>Time spent relaxing and with family</span></div>
-        </div>
-        <p class="day-preview-note mb-0">
-          This is an example of the kind of overview you could receive.
-          Your own summary will reflect the activities and details you enter
-          in your diary. Some information, such as who you were with, can
-          overlap with your main activities.
-        </p>
-      </section>
+  <!-- Thank-you email preview modal -->
+  <div id="thankYouEmailPreview" class="day-preview-modal" role="dialog"
+       aria-modal="true" aria-labelledby="thankYouEmailPreviewTitle" hidden>
+    <div class="day-preview-dialog thankyou-preview-dialog" tabindex="-1">
+      <button type="button" class="day-preview-close" id="closeThankYouEmailPreview"
+              aria-label="Close thank-you email preview">&times;</button>
+      <div class="day-preview-kicker">MUMTIME · EMAIL PREVIEW</div>
+      <h2 class="day-preview-title" id="thankYouEmailPreviewTitle">Our thank-you email to you</h2>
+      <p class="day-preview-subtitle">An example of the personalised email you will receive after completing the study. The diary information below is fictional and for illustration only.</p>
+      <iframe class="thankyou-preview-frame" title="Fictional example of the MUMTIME thank-you email" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;MUMTIME | Thank-you Email Preview&lt;/title&gt;
+&lt;style&gt;
+:root{--navy:#263d38;--sage:#e8eee8;--cream:#f5f0e7;--text:#46534e;--muted:#718078;--line:#e7ebe7;--rose:#c78c9b;--gold:#d8a66a;--blue:#8a9db5;--green:#477c70;--grey:#a8a99d}
+*{box-sizing:border-box}body{margin:0;padding:30px 14px;background:#f2f4f2;color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}.preview-label{max-width:680px;margin:0 auto 14px;text-align:center;color:#68756f;font-size:13px}.email{max-width:680px;margin:auto;background:#fff;border:1px solid #e5e9e5;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(38,61,56,.08)}
+header{padding:12px 20px;background:var(--cream);text-align:center}.logo{display:block;width:190px;max-width:70%;height:auto;margin:0 auto 7px}.content{padding:32px 36px}h1{margin:0 0 18px;color:var(--navy);font-size:27px;line-height:1.25;text-align:center}h2{margin:0 0 8px;color:var(--navy);font-size:18px}h3{margin:0;color:var(--navy);font-size:14px}p{margin:0 0 14px;font-size:14px}.intro{margin-bottom:20px}.section-heading{margin:25px 0 5px;text-align:center;color:var(--navy);font-size:20px}.section-intro{text-align:center;color:var(--muted);font-size:12px;margin-bottom:16px}
+.day-grid{display:table;width:100%;table-layout:fixed;border-spacing:9px 0;margin:0 -9px}.day-cell{display:table-cell;width:50%;vertical-align:top;background:#f7f8f5;border:1px solid #e5ebe5;border-radius:11px;padding:13px 11px}.day-title{text-align:center;padding:0 0 10px;border-bottom:1px solid #dfe7df;margin-bottom:10px}.day-kicker{display:block;color:#718078;font-size:10px;letter-spacing:1.1px;font-weight:bold;margin-bottom:3px}.day-title strong{display:block;color:var(--navy);font-size:17px}.day-date{display:block;color:#77827c;font-size:10px;margin-top:2px}.chart-area{text-align:center;padding:5px 0 9px}.pie{width:128px;height:128px;border-radius:50%;margin:0 auto 9px;background:conic-gradient(var(--green) 0 33.33%,var(--gold) 33.33% 55.2%,var(--blue) 55.2% 72%,var(--rose) 72% 85.9%,var(--grey) 85.9% 100%);position:relative}.pie:after{content:&quot;24h&quot;;position:absolute;inset:31px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:19px;font-weight:bold}.pie.weekend{background:conic-gradient(var(--green) 0 33.33%,var(--gold) 33.33% 37.5%,var(--blue) 37.5% 58.33%,var(--rose) 58.33% 75%,var(--grey) 75% 100%)}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 9px;font-size:9px;color:#59665f}.legend span{white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}
+.mini-section{border-top:1px solid #e1e8e1;padding-top:10px;margin-top:10px}.mini-section h3{font-size:12px;margin-bottom:7px}.metric{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin:4px 0;font-size:10px;color:#59665f}.metric strong{color:var(--navy);font-size:11px;white-space:nowrap}.combo{font-size:10px;color:#59665f;line-height:1.4;background:#fff;border-radius:6px;padding:7px;margin-top:5px}.highlight{margin-top:8px;background:#fbf0eb;border-radius:7px;padding:8px;font-size:10px;color:#725d56}.highlight strong{display:block;color:#87594c;font-size:11px;margin-bottom:3px}.day-note{font-size:9px;color:#7a857f;margin-top:8px;text-align:center}.prize{margin:24px 0 18px;padding:19px 20px;background:var(--sage);border:1px solid #e9e1d3;border-radius:11px}.prize-kicker{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:#806a4d;margin-bottom:4px}.prize h2{font-size:21px;margin-bottom:7px}.prize p{font-size:12px;margin-bottom:7px;color:#59645e}.prize p:last-child{margin-bottom:0}.signoff{margin-top:22px}.signoff strong{color:var(--navy)}
+footer{padding:22px 20px;background:var(--cream);text-align:center}.logos{display:flex;align-items:center;justify-content:center;gap:25px;margin-bottom:14px}.logos img{width:auto;max-width:125px;max-height:48px;object-fit:contain}.footer-title{margin:0 0 4px;color:#52635b;font-size:12px;font-weight:bold}.footer-note{margin:0;color:#657169;font-size:11px}.note{max-width:680px;margin:15px auto 0;color:#758079;font-size:11px;text-align:center}
+@media(max-width:600px){body{padding:14px 8px}.content{padding:26px 15px}h1{font-size:23px}.day-grid{display:block;border-spacing:0;margin:0}.day-cell{display:block;width:100%;margin-bottom:12px;padding:14px}.pie{width:118px;height:118px}.pie:after{inset:29px;font-size:18px}.logos{gap:15px}.logos img{max-width:105px;max-height:42px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;preview-label&quot;&gt;MUMTIME participant email · Fictional example with sample diary data&lt;/p&gt;
+&lt;main class=&quot;email&quot;&gt;
+&lt;header&gt;&lt;img class=&quot;logo&quot; src=&quot;mumtime-logo-transparent.png&quot; alt=&quot;MUMTIME logo&quot;&gt;&lt;/header&gt;
+&lt;section class=&quot;content&quot;&gt;
+&lt;h1&gt;Thank you for being part of MUMTIME!&lt;/h1&gt;
+&lt;div class=&quot;intro&quot;&gt;
+&lt;p&gt;Dear Alex Example,&lt;/p&gt;
+&lt;p&gt;Thank you for completing MUMTIME and sharing two days of your everyday life with us. Your contribution helps us better understand mothers&#x27; experiences of time, work and care in Cyprus.&lt;/p&gt;
+&lt;p&gt;We have put together a little personal summary of the two days you recorded.&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 class=&quot;section-heading&quot;&gt;Your two days at a glance&lt;/h2&gt;&lt;p class=&quot;section-intro&quot;&gt;Your weekday and weekend time diaries · Personalised summary&lt;/p&gt;
+&lt;div class=&quot;day-grid&quot;&gt;
+&lt;div class=&quot;day-cell&quot;&gt;
+&lt;div class=&quot;day-title&quot;&gt;&lt;span class=&quot;day-kicker&quot;&gt;DIARY 1&lt;/span&gt;&lt;strong&gt;Your weekday&lt;/strong&gt;&lt;span class=&quot;day-date&quot;&gt;Monday, 16 November 2026&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;chart-area&quot;&gt;&lt;div class=&quot;pie&quot; role=&quot;img&quot; aria-label=&quot;Illustrative weekday primary activity pie chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#477c70&quot;&gt;&lt;/i&gt;Personal care&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#d8a66a&quot;&gt;&lt;/i&gt;Employment&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#8a9db5&quot;&gt;&lt;/i&gt;Household &amp;amp; care&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#c78c9b&quot;&gt;&lt;/i&gt;Leisure&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#a8a99d&quot;&gt;&lt;/i&gt;Travel &amp;amp; other&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Multitasking&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Time with secondary activities&lt;/span&gt;&lt;strong&gt;3h 25m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;combo&quot;&gt;Preparing a meal while looking after the children&lt;br&gt;Watching television while folding laundry&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Time with others&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;With children&lt;/span&gt;&lt;strong&gt;6h 15m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;With partner&lt;/span&gt;&lt;strong&gt;2h 40m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;With other people&lt;/span&gt;&lt;strong&gt;1h 35m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Alone&lt;/span&gt;&lt;strong&gt;13h 30m&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Time on devices&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Total device time&lt;/span&gt;&lt;strong&gt;4h 10m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Most-used device&lt;/span&gt;&lt;strong&gt;Mobile phone&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Where you spent your time&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;At home&lt;/span&gt;&lt;strong&gt;16h 20m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;At work&lt;/span&gt;&lt;strong&gt;6h 45m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Travelling&lt;/span&gt;&lt;strong&gt;55m&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;highlight&quot;&gt;&lt;strong&gt;What you enjoyed most&lt;/strong&gt;Having a relaxed evening with my family.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;day-cell&quot;&gt;
+&lt;div class=&quot;day-title&quot;&gt;&lt;span class=&quot;day-kicker&quot;&gt;DIARY 2&lt;/span&gt;&lt;strong&gt;Your weekend&lt;/strong&gt;&lt;span class=&quot;day-date&quot;&gt;Saturday, 21 November 2026&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;chart-area&quot;&gt;&lt;div class=&quot;pie weekend&quot; role=&quot;img&quot; aria-label=&quot;Illustrative weekend primary activity pie chart&quot;&gt;&lt;/div&gt;&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#477c70&quot;&gt;&lt;/i&gt;Personal care&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#d8a66a&quot;&gt;&lt;/i&gt;Employment&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#8a9db5&quot;&gt;&lt;/i&gt;Household &amp;amp; care&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#c78c9b&quot;&gt;&lt;/i&gt;Leisure&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:#a8a99d&quot;&gt;&lt;/i&gt;Travel &amp;amp; other&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Multitasking&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Time with secondary activities&lt;/span&gt;&lt;strong&gt;2h 10m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;combo&quot;&gt;Playing with the children while preparing lunch&lt;br&gt;Listening to music while doing household tasks&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Time with others&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;With children&lt;/span&gt;&lt;strong&gt;8h 05m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;With partner&lt;/span&gt;&lt;strong&gt;4h 20m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;With other people&lt;/span&gt;&lt;strong&gt;2h 15m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Alone&lt;/span&gt;&lt;strong&gt;9h 20m&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Time on devices&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Total device time&lt;/span&gt;&lt;strong&gt;3h 05m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Most-used device&lt;/span&gt;&lt;strong&gt;Mobile phone&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;mini-section&quot;&gt;&lt;h3&gt;Where you spent your time&lt;/h3&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;At home&lt;/span&gt;&lt;strong&gt;18h 10m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Outdoors&lt;/span&gt;&lt;strong&gt;3h 30m&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;Visiting family&lt;/span&gt;&lt;strong&gt;2h 20m&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;highlight&quot;&gt;&lt;strong&gt;What you enjoyed most&lt;/strong&gt;Spending time outdoors and enjoying a family outing.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;day-note&quot;&gt;The summaries reflect the activities and information you recorded. Time categories such as people, devices and locations may overlap with your main activities.&lt;/p&gt;
+&lt;div class=&quot;prize&quot;&gt;&lt;div class=&quot;prize-kicker&quot;&gt;A little thank-you for your time&lt;/div&gt;&lt;h2&gt;Remember the MUMTIME prize draw!&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;25 vouchers worth €50 each&lt;/strong&gt; are available. The first 250 eligible mothers who complete all parts of the study will be entered into the draw.&lt;/p&gt;&lt;p&gt;Winners can choose a voucher from &lt;strong&gt;Zara, Public or Wolt&lt;/strong&gt;. If you are selected, the MUMTIME research team will contact you individually.&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;Thank you once again for helping us make mothers&#x27; everyday experiences of time more visible.&lt;/p&gt;
+&lt;p class=&quot;signoff&quot;&gt;Warm regards,&lt;br&gt;&lt;strong&gt;The MUMTIME Research Team&lt;/strong&gt;&lt;br&gt;University of Cyprus&lt;/p&gt;
+&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;logos&quot;&gt;&lt;img src=&quot;UCY-eng-logo.png&quot; alt=&quot;University of Cyprus&quot;&gt;&lt;img src=&quot;EU-logo.png&quot; alt=&quot;European Union&quot;&gt;&lt;/div&gt;&lt;p class=&quot;footer-title&quot;&gt;MUMTIME · Grant Agreement ID: 101271573&lt;/p&gt;&lt;p class=&quot;footer-note&quot;&gt;Funded under the Marie Skłodowska-Curie Actions (MSCA)&lt;/p&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;p class=&quot;note&quot;&gt;Preview only. Personalised placeholders are to be populated by the MUMTIME system when the email is sent. The pie charts shown here are illustrative; the live email should generate each chart from the participant&#x27;s primary-activity totals. For actual email delivery, use absolute HTTPS image URLs and email-client-compatible chart images.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
     </div>
   </div>
 
@@ -1011,13 +1029,12 @@
 
   <script>
     (function () {
-      const modal = document.getElementById('daySummaryPreview');
-      const openButton = document.getElementById('openDayPreview');
-      const closeButton = document.getElementById('closeDayPreview');
+      const modal = document.getElementById('thankYouEmailPreview');
+      const openButton = document.getElementById('openThankYouPreview');
+      const closeButton = document.getElementById('closeThankYouEmailPreview');
       let previouslyFocusedElement = null;
 
-      function openPreview(event) {
-        event.preventDefault();
+      function openPreview() {
         previouslyFocusedElement = document.activeElement;
         modal.hidden = false;
         document.body.classList.add('day-preview-modal-open');
@@ -1032,25 +1049,11 @@
 
       openButton.addEventListener('click', openPreview);
       closeButton.addEventListener('click', closePreview);
-
       modal.addEventListener('click', function (event) {
         if (event.target === modal) closePreview();
       });
-
       document.addEventListener('keydown', function (event) {
         if (!modal.hidden && event.key === 'Escape') closePreview();
-        if (!modal.hidden && event.key === 'Tab') {
-          const focusable = modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])');
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
       });
     })();
   </script>
