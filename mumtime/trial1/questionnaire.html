@@ -197,10 +197,10 @@
     </div>
     <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
       <span class="section-kicker">MUMTIME study</span>
-      <span class="step-label" id="stepText">Section 1 of 7</span>
+      <span class="step-label" id="stepText">Section 1 of 6</span>
     </div>
-    <div class="progress mb-4" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
-      <div class="progress-bar" id="progressBar" style="width:14.3%"></div>
+    <div class="progress mb-4" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
+      <div class="progress-bar" id="progressBar" style="width:16.7%"></div>
     </div>
     <p class="required-note mb-4"><span class="text-danger">*</span> Required questions. You may choose “Prefer not to say” where this option is available.</p>
 
@@ -463,7 +463,7 @@
                 <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Other"> <span class="form-check-label">Other</span></label>
                 <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
               </div>
-              <input class="form-control mt-2" name="family_structure_other" id="familyStructureOther" placeholder="Please specify" disabled>
+              <input class="form-control mt-2" name="family_structure_other" id="familyStructureOther" placeholder="Please specify" hidden disabled>
             </fieldset>
           </div></div>
         </div>
@@ -476,7 +476,7 @@
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="section-kicker mt-1">Health</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">13</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">Do you or any of your child(ren) have any chronic conditions or ongoing health issues?</legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, I do"> <span class="form-check-label">Yes, I do</span></label>
@@ -495,7 +495,7 @@
       <div class="section-panel" data-section="2">
         <div class="section-kicker mb-2">Section 3</div><h2 class="h4 mb-3">Everyday habits and routines</h2>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">13</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">14</span><div class="flex-grow-1">
             <div class="form-label fw-semibold">On average, how many hours do you usually sleep per night? <span class="text-danger">*</span></div>
             <div class="row g-3">
               <div class="col-sm-6"><label for="sleepWeekday" class="form-label">On a weekday</label><div class="input-group"><input type="number" min="0" max="24" step=".5" id="sleepWeekday" name="sleep_weekday" class="form-control" required><span class="input-group-text">hours</span></div></div>
@@ -504,7 +504,7 @@
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">14</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">15</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">How often do you usually engage in physical activity or exercise? <span class="text-danger">*</span></legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="exercise" value="Every day" required> <span class="form-check-label">Every day</span></label>
@@ -517,7 +517,7 @@
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">15</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">16</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">How often do you usually spend time socialising with friends or extended family? <span class="text-danger">*</span></legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="socialising" value="Daily" required> <span class="form-check-label">Daily</span></label>
@@ -530,7 +530,7 @@
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">16</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">17</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">How often do you have time for activities that you personally enjoy or find relaxing? <span class="text-danger">*</span></legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="relaxing_time" value="Every day" required> <span class="form-check-label">Every day</span></label>
@@ -555,14 +555,14 @@
       <div class="section-panel" data-section="4">
         <div class="section-kicker mb-2">Section 5</div><h2 class="h4 mb-3">Wellbeing</h2>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">23</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">24</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">Overall, how satisfied are you with your life nowadays? <span class="text-danger">*</span></legend><p class="hint">Use a scale from 0 to 10, where 0 means not at all satisfied and 10 means completely satisfied.</p>
               <div class="d-flex flex-wrap gap-2" id="lifeSatisfaction"></div>
             </fieldset>
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">24</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">25</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">During the past two weeks, how often have you felt stressed or overwhelmed by your everyday responsibilities? <span class="text-danger">*</span></legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="stress" value="Never" required> <span class="form-check-label">Never</span></label>
@@ -575,7 +575,7 @@
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">25</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">26</span><div class="flex-grow-1">
             <fieldset><legend class="form-label fw-semibold">Overall, how would you describe your current work–family balance? <span class="text-danger">*</span></legend>
               <div class="vstack gap-2">
                 <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Very poor" required> <span class="form-check-label">Very poor</span></label>
@@ -592,23 +592,16 @@
 
       <!-- Section 6 -->
       <div class="section-panel" data-section="5">
-        <div class="section-kicker mb-2">Section 6</div><h2 class="h4 mb-2">Mental load and family responsibilities</h2>
-        <p class="hint">Thinking about your everyday family life, how often are you responsible for each of the following? Select one answer for each item.</p>
-        <div id="mentalLoadScale"></div>
-      </div>
-
-      <!-- Section 7 -->
-      <div class="section-panel" data-section="6">
-        <div class="section-kicker mb-2">Section 7</div><h2 class="h4 mb-3">Care and household responsibilities</h2>
+        <div class="section-kicker mb-2">Section 6</div><h2 class="h4 mb-3">Care and household responsibilities</h2>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">32</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">27</span><div class="flex-grow-1">
             <div class="form-label fw-semibold">During the last week, what care arrangements were in place for your children and for any adults who needed care or assistance? <span class="text-danger">*</span></div>
             <p class="hint">Please include care provided by family members, friends and services, whether paid or unpaid. For each selected option, indicate whether this happened more than twice during the last week.</p>
 
             <div class="matrix-row">
               <div class="fw-semibold mb-2">A. Childcare</div>
               <fieldset>
-                <legend class="form-label fw-semibold">32a. Who provided care for your child/children during the last week, apart from you and your partner? <span class="text-danger">*</span></legend>
+                <legend class="form-label fw-semibold">27a. Who provided care for your child/children during the last week, apart from you and your partner? <span class="text-danger">*</span></legend>
                 <p class="hint">Select all that apply.</p>
                 <div id="childcareProviders">
                   <div class="care-option">
@@ -698,7 +691,7 @@
             <div class="matrix-row">
               <div class="fw-semibold mb-2">B. Care for adults aged 18 and over</div>
               <fieldset>
-                <legend class="form-label fw-semibold">32b. During the last week, were you involved in providing, organising or arranging care or assistance for an adult aged 18 or over? <span class="text-danger">*</span></legend>
+                <legend class="form-label fw-semibold">27b. During the last week, were you involved in providing, organising or arranging care or assistance for an adult aged 18 or over? <span class="text-danger">*</span></legend>
                 <div class="d-flex gap-3 flex-wrap">
                   <label class="form-check"><input class="form-check-input" type="radio" name="adultcare_involved" value="Yes" required> <span class="form-check-label">Yes</span></label>
                   <label class="form-check"><input class="form-check-input" type="radio" name="adultcare_involved" value="No"> <span class="form-check-label">No</span></label>
@@ -706,7 +699,7 @@
               </fieldset>
               <div id="adultCareFollowUps" class="conditional-details mt-3" hidden>
                 <fieldset class="mb-3">
-                  <legend class="form-label fw-semibold">32c. Who were the adults you provided, organised or arranged care or assistance for? <span class="text-danger">*</span></legend>
+                  <legend class="form-label fw-semibold">27c. Who were the adults you provided, organised or arranged care or assistance for? <span class="text-danger">*</span></legend>
                   <p class="hint">Select all that apply.</p>
                   <div id="adultCareRecipients">
                     <div class="care-option">
@@ -811,7 +804,7 @@
                   </div>
                 </fieldset>
                 <fieldset>
-                  <legend class="form-label fw-semibold">32d. Who provided care or assistance to these adults during the last week? <span class="text-danger">*</span></legend>
+                  <legend class="form-label fw-semibold">27d. Who provided care or assistance to these adults during the last week? <span class="text-danger">*</span></legend>
                   <p class="hint">Select all that apply.</p>
                   <div id="adultCareProviders">
                     <div class="care-option">
@@ -882,14 +875,6 @@
                   </div>
 <div class="care-option">
                     <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A live-in paid carer" data-care-option="adult_provider_livein"> <span class="form-check-label">A live-in paid carer</span></label>
-                    <div class="care-followup mt-2" data-care-followup="adult_provider_livein" hidden>
-                      
-                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
-                      <div class="d-flex gap-3">
-                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_livein_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
-                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_livein_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
-                      </div>
-                    </div>
                   </div>
 <div class="care-option">
                     <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A private home-care agency or professional care service" data-care-option="adult_provider_agency"> <span class="form-check-label">A private home-care agency or professional care service</span></label>
@@ -932,24 +917,24 @@
               </div>
             </div>          </div></div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">33</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">28</span><div class="flex-grow-1">
             <fieldset>
               <legend class="form-label fw-semibold">Children's responsibilities <span class="text-danger">*</span></legend>
-              <p class="hint">For each activity, please select the person or service who is mainly responsible for it. Choose one answer for each activity.</p>
+              <p class="hint">For each activity, please select the person or service who is <strong><mark>mainly</mark></strong> responsible for it. Choose one answer for each activity.</p>
               <div class="table-responsive">
               <table class="table table-bordered responsibility-table">
                 <thead class="table-light"><tr><th scope="col">Activity</th><th scope="col">Me</th><th scope="col">My partner</th><th scope="col">Other family member</th><th scope="col">Paid services</th><th scope="col">N/A</th></tr></thead>
-                <tbody><tr><th scope="row" class="fw-normal">Booking and arranging children's medical appointments</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Arranging playdates and children's social activities</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying children's clothes, shoes and updating their wardrobe</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying gifts for one's own children or other children's birthdays and occasions</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Organising children's extracurricular activities (e.g. sports, music, lessons)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="N/A" aria-label="N/A" ></label></td></tr></tbody>
+                <tbody><tr><th scope="row" class="fw-normal">Booking and arranging children's medical appointments</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Arranging playdates and children's social activities</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying children's clothes, shoes and updating their wardrobe</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying gifts for one's own children or other children's birthdays and occasions</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Organising children's extracurricular activities (e.g. sports, music, lessons)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Responsible for driving children to school/daycare/extracurricular activities</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for driving children to school/daycare/extracurricular activities"><input type="radio" class="form-check-input" name="responsibility_child_driving" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for driving children to school/daycare/extracurricular activities"><input type="radio" class="form-check-input" name="responsibility_child_driving" value="My partner" aria-label="My partner"></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for driving children to school/daycare/extracurricular activities"><input type="radio" class="form-check-input" name="responsibility_child_driving" value="Other family member" aria-label="Other family member"></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for driving children to school/daycare/extracurricular activities"><input type="radio" class="form-check-input" name="responsibility_child_driving" value="Paid services" aria-label="Paid services"></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for driving children to school/daycare/extracurricular activities"><input type="radio" class="form-check-input" name="responsibility_child_driving" value="N/A" aria-label="N/A"></label></td></tr><tr><th scope="row" class="fw-normal">Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="N/A" aria-label="N/A" ></label></td></tr></tbody>
               </table>
             </div>
             </fieldset>
           </div></div>
         </div>
         <div class="question-block">
-          <div class="d-flex gap-3"><span class="question-number">34</span><div class="flex-grow-1">
+          <div class="d-flex gap-3"><span class="question-number">29</span><div class="flex-grow-1">
             <fieldset>
               <legend class="form-label fw-semibold">Household-related responsibilities (including pets) <span class="text-danger">*</span></legend>
-              <p class="hint">For each activity, please select the person or service who is mainly responsible for it. Choose one answer for each activity.</p>
+              <p class="hint">For each activity, please select the person or service who is <strong><mark>mainly</mark></strong> responsible for it. Choose one answer for each activity.</p>
               <div class="table-responsive">
               <table class="table table-bordered responsibility-table">
                 <thead class="table-light"><tr><th scope="col">Activity</th><th scope="col">Me</th><th scope="col">My partner</th><th scope="col">Other family member</th><th scope="col">Paid services</th><th scope="col">N/A</th></tr></thead>
@@ -972,8 +957,7 @@
     <div id="submitMessage" class="alert alert-success mt-4" role="status" hidden>
       <h2 class="h5">Questionnaire completed</h2>
       <p class="mb-2">Thank you for completing the MUMTIME questionnaire.</p>
-      <p class="mb-3">This is a prototype. Your answers have not been submitted or saved. In the live platform, your responses will be securely submitted to the research team and linked to your participant ID.</p>
-      <a href="diary1.html" class="btn btn-mumtime">Continue to Time Diary 1</a>
+      <p class="mb-0">This is a demo. Your answers are not saved anywhere.</p>
     </div>
   </section>
 </main>
@@ -1025,20 +1009,6 @@
   document.getElementById("timeScale").innerHTML = timeItems.map((item, i) => `
     <fieldset class="matrix-row"><legend class="fw-semibold fs-6">${i + 17}. ${item} <span class="text-danger">*</span></legend>
       <div class="matrix-options">${agreement.map((label, j) => `<label class="form-check"><input class="form-check-input" type="radio" name="time_experience_${i+1}" value="${label}" ${j===0?'required':''}> <span class="form-check-label">${label}</span></label>`).join("")}</div>
-    </fieldset>`).join("");
-
-  const mentalItems = [
-    "Remembering and keeping track of tasks that need to be done for my child(ren) or family.",
-    "Anticipating future needs, such as childcare arrangements, appointments or household supplies.",
-    "Planning and organising family activities, appointments and daily routines.",
-    "Making decisions about my child(ren)'s care and everyday needs.",
-    "Keeping track of what other family members need to do to ensure household and care responsibilities are completed.",
-    "Thinking about family or household tasks even when I am doing something else, such as paid work or leisure."
-  ];
-  const frequency = ["Never", "Rarely", "Sometimes", "Often", "Always"];
-  document.getElementById("mentalLoadScale").innerHTML = mentalItems.map((item, i) => `
-    <fieldset class="matrix-row"><legend class="fw-semibold fs-6">${i + 26}. ${item} <span class="text-danger">*</span></legend>
-      <div class="matrix-options">${frequency.map((label, j) => `<label class="form-check"><input class="form-check-input" type="radio" name="mental_load_${i+1}" value="${label}" ${j===0?'required':''}> <span class="form-check-label">${label}</span></label>`).join("")}</div>
     </fieldset>`).join("");
 
   const satisfaction = document.getElementById("lifeSatisfaction");
@@ -1321,7 +1291,9 @@ document.querySelectorAll('input[name="gender"]').forEach(el => {
   }));
   document.querySelectorAll('input[name="family_structure"]').forEach(el => el.addEventListener("change", () => {
     const active = document.querySelector('input[name="family_structure"]:checked')?.value === "Other";
-    const field = document.getElementById("familyStructureOther"); field.disabled = !active; if (!active) field.value = "";
+    const field = document.getElementById("familyStructureOther");
+    field.hidden = !active; field.disabled = !active; field.required = active;
+    if (!active) field.value = "";
   }));
   document.querySelectorAll('input[name="mental_responsibility"]').forEach(el => el.addEventListener("change", () => {
     const active = document.querySelector('input[name="mental_responsibility"]:checked')?.value === "Other";
