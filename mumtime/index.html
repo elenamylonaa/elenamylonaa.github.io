@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
     <meta name="description" content="MUMTIME explores how mothers in Cyprus spend and experience their time, and what everyday life can tell us about care and gender equality.">
-    <title>MUMTIME | The many moments that make a day</title>
+    <title>MUMTIME | Dr Elena Mylona</title>
 
     <style>
         :root {
@@ -1954,6 +1954,27 @@ footer{padding:45px clamp(22px,8vw,125px) 25px;background:var(--ink);color:#fff8
 @media(max-width:900px){.site-nav{min-height:78px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;padding:16px 24px 24px;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 12px 20px rgba(40,37,34,.08);flex-direction:column;align-items:flex-start;gap:8px}.nav-links.open{display:flex}.nav-links a{font-size:14px;padding:8px 0}.fresh-hero{grid-template-columns:1fr;gap:38px;padding-top:65px;padding-bottom:70px}.hero-copy{max-width:760px}.hero-art{min-height:380px;width:min(100%,650px);margin:0 auto}.logo-paper{max-width:430px;min-height:270px}.audience-band{grid-template-columns:1fr 1fr}.audience-intro{grid-column:1/-1}.project-intro-grid,.section-grid{grid-template-columns:1fr;gap:20px}.section-label{padding:0}.project-statement{grid-template-columns:1fr 1fr}.project-statement .statement-card:last-child{grid-column:1/-1;min-height:210px}}
 @media(max-width:600px){body{font-size:15px}.nav-logo{width:125px}.fresh-hero{padding:52px 25px 58px}.fresh-hero:before{inset:10px}.hero-display{font-size:clamp(52px,15vw,78px)}.hero-title{font-size:25px}.hero-description{font-size:14px}.hero-actions{align-items:flex-start;flex-direction:column;gap:16px}.hero-art{min-height:285px}.logo-paper{min-height:195px;padding:22px;width:88%}.hero-sticker{font-size:13px;padding:9px 10px}.sticker-one{top:3%;left:0}.sticker-two{right:0;bottom:7%}.hero-ribbon{left:10%;bottom:0;font-size:9px}.audience-band{grid-template-columns:1fr;padding:27px 25px;gap:18px}.audience-intro{grid-column:auto}.audience-item{grid-template-columns:25px 1fr}.project-intro,.methodology-section,.news-section,#researcher,.contact-section{padding:65px 25px}.project-statement{grid-template-columns:1fr;gap:12px;margin:35px 0}.project-statement .statement-card:last-child{grid-column:auto}.statement-card{min-height:0;padding:24px}.details-grid{grid-template-columns:1fr 1fr}.detail{padding:16px;min-height:100px}.detail-value{font-size:17px}.news-intro{grid-template-columns:1fr;gap:0}.news-item{grid-template-columns:1fr;gap:7px;padding:22px 0}.research-areas{grid-template-columns:1fr}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-logos img{max-width:130px}footer{padding:38px 25px 22px}h2{font-size:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* REVISION 2 — requested typography and colour refinements */
+.hero-ribbon {
+  font-family: var(--display, 'Pagkaki', sans-serif);
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: .2px;
+  padding: 9px 18px;
+}
+.statement-card p,
+.statement-card:nth-child(2) p,
+.statement-card:nth-child(3) p {
+  color: #4f4944;
+}
+.methodology-section h2 {
+  color: #452044;
+}
+.methodology-section .section-label,
+.news-section .section-label {
+  color: var(--tomato);
+}
 </style>
 
 </head>
@@ -1966,9 +1987,6 @@ footer{padding:45px clamp(22px,8vw,125px) 25px;background:var(--ink);color:#fff8
 
     <!-- NAVIGATION -->
     <nav class="site-nav">
-        <a class="nav-logo" href="#top" aria-label="MUMTIME home">
-            <img src="/mumtime/trial1/mumtime-logo-transparent.png" alt="MUMTIME">
-        </a>
         <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="const menu=document.querySelector('.nav-links'); const opened=menu.classList.toggle('open'); this.setAttribute('aria-expanded', opened); this.textContent=opened ? 'Close −' : 'Menu +';">Menu +</button>
         <div class="nav-links">
             <a href="#project">The project</a>
@@ -1992,11 +2010,13 @@ footer{padding:45px clamp(22px,8vw,125px) 25px;background:var(--ink);color:#fff8
             </div>
             <div class="hero-note">Research rooted in everyday life. Evidence for a more equal future.</div>
         </div>
-        <div class="hero-art" aria-label="MUMTIME project logo">
-            <div class="logo-paper"><img src="/mumtime/trial1/mumtime-logo-transparent.png" alt="MUMTIME project logo"></div>
+        <div class="hero-art" aria-label="MUMTIME project identity">
+            <div class="identity-note">
+                <div class="logo-paper"><img src="/mumtime/trial1/mumtime-logo-transparent.png" alt="MUMTIME project logo"></div>
+            </div>
             <div class="hero-sticker sticker-one">MOTHERHOOD<br> &amp; TIME</div>
-            <div class="hero-sticker sticker-two">CYPRUS<br>2026–2029</div>
-            <div class="hero-ribbon">The many moments that make a day</div>
+            <div class="hero-sticker sticker-two">UNIVERSITY OF CYPRUS<br>2026–2029</div>
+            <div class="hero-ribbon">Dr Elena Mylona</div>
         </div>
     </header>
 
@@ -2569,5 +2589,66 @@ document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener(
 }));
 </script>
 
+
+
+<style>
+/* MUMTIME refinements: logo-first mobile identity, clearer section contrast, sage hero */
+:root { --navy: #18324b; }
+.fresh-hero { background: var(--mint); }
+.fresh-hero:before { border-color: rgba(24,50,75,.18); }
+.site-nav { justify-content: flex-end; }
+.nav-logo { display: none !important; }
+.menu-toggle { margin-left: auto; }
+.identity-note { display:flex; align-items:center; justify-content:center; gap:22px; width:100%; }
+.logo-paper { flex: 1 1 0; width:auto; max-width:490px; }
+.researcher-tag { flex:0 0 auto; max-width:155px; color:var(--navy); font-family:var(--display); font-size:clamp(22px,2.4vw,34px); line-height:1.05; transform:rotate(-5deg); }
+.methodology-section .section-label,
+.methodology-section .project-block h3,
+.methodology-section h2 { color:var(--orange); }
+.methodology-section .project-block h3 { font-family:'Fraunces',Georgia,serif; }
+.contact-link { font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:600; letter-spacing:-.4px; }
+@media (max-width:900px) {
+  .site-nav { justify-content:flex-end; }
+  .fresh-hero { display:flex; flex-direction:column; }
+  .hero-art { order:-1; width:100%; min-height:0; margin:0 auto 12px; }
+  .hero-copy { order:1; }
+  .identity-note { gap:16px; }
+  .logo-paper { width:min(68%,430px); flex:0 1 430px; }
+  .researcher-tag { max-width:130px; font-size:clamp(21px,4vw,29px); }
+}
+@media (max-width:600px) {
+  .site-nav { min-height:68px; padding:12px 22px; }
+  .fresh-hero { padding:34px 25px 58px; }
+  .hero-art { min-height:0; margin-bottom:18px; }
+  .identity-note { justify-content:space-between; gap:12px; }
+  .logo-paper { width:72%; flex:0 1 72%; min-height:155px; padding:16px; transform:rotate(1deg); }
+  .logo-paper img { max-width:100%; }
+  .researcher-tag { max-width:100px; font-size:22px; }
+  .hero-sticker { font-size:11px; }
+  .sticker-one { top:-5%; left:0; }
+  .sticker-two { right:0; bottom:-5%; max-width:145px; }
+  .hero-ribbon { left:12%; bottom:-14px; }
+}
+</style>
+
 </body>
 </html>
+
+<style>
+/* REVISION 3 — simplify the identity note and correct methodology colours */
+.researcher-tag { display: none !important; }
+.hero-ribbon {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: .35px;
+  line-height: 1.25;
+}
+.methodology-section .section-label {
+  color: var(--plum) !important;
+}
+.methodology-section h2,
+.methodology-section h2 em {
+  color: #452044 !important;
+}
+</style>
